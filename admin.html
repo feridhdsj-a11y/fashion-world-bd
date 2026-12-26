@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion World BD - Admin</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#171717,#63452f);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+.login{
+background:white;
+width:100%;
+max-width:380px;
+padding:35px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 10px 30px #0005;
+}
+h1{font-size:25px}
+p{color:#666}
+input{
+width:100%;
+padding:14px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:7px;
+}
+button{
+width:100%;
+padding:14px;
+background:#b8863b;
+color:white;
+border:0;
+border-radius:7px;
+font-size:16px;
+cursor:pointer;
+}
+#message{color:red;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="login">
+<h1>FASHION WORLD BD</h1>
+<p>Admin Login Panel</p>
+
+<form onsubmit="login(event)">
+<input type="text" id="username" placeholder="Admin Username" required>
+<input type="password" id="password" placeholder="Admin Password" required>
+<button type="submit">LOGIN</button>
+</form>
+
+<p id="message"></p>
+</div>
+
+<script>
+function login(event){
+event.preventDefault();
+document.getElementById("message").innerText=
+"Secure authentication setup is the next step.";
+}
+</script>
+</body>
+</html>
