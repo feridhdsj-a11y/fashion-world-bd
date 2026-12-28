@@ -3,42 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fashion World BD - Admin</title>
+<title>Fashion World BD - Admin Dashboard</title>
+
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;font-family:Arial,sans-serif;
-background:linear-gradient(135deg,#171717,#63452f);
-min-height:100vh;display:flex;
-align-items:center;justify-content:center;padding:20px;
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f5f5;
+ color:#222;
 }
-.login{
-background:white;width:100%;max-width:380px;
-padding:35px;border-radius:15px;text-align:center;
-box-shadow:0 10px 30px #0005;
+header{
+ background:#171717;
+ color:white;
+ padding:20px;
+ text-align:center;
 }
-h1{font-size:25px}
-p{color:#666;overflow-wrap:anywhere}
-input{
-width:100%;padding:14px;margin:10px 0;
-border:1px solid #ccc;border-radius:7px;
+.container{
+ max-width:950px;
+ margin:25px auto;
+ padding:15px;
+}
+.panel{
+ background:white;
+ padding:22px;
+ margin-bottom:20px;
+ border-radius:12px;
+ box-shadow:0 3px 12px #ddd;
+}
+input,textarea,select{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border:1px solid #ccc;
+ border-radius:6px;
+ font-size:15px;
 }
 button{
-width:100%;padding:14px;background:#b8863b;
-color:white;border:0;border-radius:7px;
-font-size:16px;cursor:pointer;margin-top:8px;
+ padding:12px 18px;
+ border:0;
+ border-radius:6px;
+ background:#b8863b;
+ color:white;
+ cursor:pointer;
+ margin:5px 3px;
+ font-weight:bold;
 }
-#message{margin-top:15px;color:#b00020}
-#account{display:none}
+button.delete{background:#c62828}
+button.edit{background:#2563a6}
+button.logout{background:#555}
+.product{
+ border:1px solid #ddd;
+ padding:12px;
+ margin:12px 0;
+ border-radius:9px;
+ display:flex;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+.product img{
+ width:90px;
+ height:90px;
+ object-fit:cover;
+ border-radius:7px;
+}
+.product-info{flex:1;min-width:150px}
+#dashboard,#loginBox{display:none}
+#message{padding:10px;color:#b00020}
+.success{color:green!important}
+h2{margin-top:0}
 </style>
 </head>
+
 <body>
 
-<div class="login">
+<header>
 <h1>FASHION WORLD BD</h1>
-<p>Admin Login Panel</p>
+<p>Admin Dashboard</p>
+</header>
 
-<div id="loginBox">
+<div class="container">
+
+<div class="panel" id="loginBox">
+<h2>Admin Login</h2>
 <form id="loginForm">
 <input type="email" id="email"
 placeholder="Admin Email" required>
@@ -48,80 +96,418 @@ placeholder="Admin Password" required>
 </form>
 </div>
 
-<div id="account">
-<p>Login successful</p>
-<p id="userEmail"></p>
-<p>আপনার Admin UID:</p>
-<p id="userUID"></p>
-<button id="logoutBtn">LOGOUT</button>
+<div id="dashboard">
+
+<div class="panel">
+<h2>Welcome Admin</h2>
+<p id="adminEmail"></p>
+<button class="logout" id="logoutBtn">LOGOUT</button>
 </div>
 
+<div class="panel">
+<h2 id="formTitle">Add New Product</h2>
+
+<form id="productForm">
+
+<input type="text" id="name"
+placeholder="Product Name" required>
+
+<input type="number" id="price"
+placeholder="Product Price" min="0" step="0.01" required>
+
+<select id="category" required>
+<option value="">Select Category</option>
+<option value="Men">Men</option>
+<option value="Women">Women</option>
+<option value="Shoes">Shoes</option>
+<option value="Bags">Bags</option>
+<option value="Other">Other</option>
+</select>
+
+<textarea id="description"
+placeholder="Product Description"></textarea>
+
+<input type="url" id="imageUrl"
+placeholder="Product Image URL" required>
+
+<button type="submit" id="saveBtn">
+ADD PRODUCT
+</button>
+
+<button type="button" id="cancelBtn"
+class="logout" style="display:none">
+CANCEL EDIT
+</button>
+
+</form>
 <p id="message"></p>
 </div>
 
+<div class="panel">
+<h2>All Products</h2>
+<p id="productCount">Loading...</p>
+<div id="productList"></div>
+</div>
+
+</div>
+</div>
+
 <script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
-getAuth,
-signInWithEmailAndPassword,
-onAuthStateChanged,
-signOut
-} from
-"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ getDocs,
+ addDoc,
+ doc,
+ updateDoc,
+ deleteDoc
+}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+// FIREBASE CONFIG
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBl_39LNS85iem54QBhNgnyIWERSpqhVtw",
-  authDomain: "fashion-world-bd-2941c.firebaseapp.com",
-  projectId: "fashion-world-bd-2941c",
-  storageBucket: "fashion-world-bd-2941c.firebasestorage.app",
-  messagingSenderId: "487540204149",
-  appId: "1:487540204149:web:7ab1f9917204ddec804e3c"
+ apiKey: "AIzaSyBl_39LNS85iem54QBhNgnyIWERSpqhVtw",
+ authDomain: "fashion-world-bd-2941c.firebaseapp.com",
+ projectId: "fashion-world-bd-2941c",
+ storageBucket: "fashion-world-bd-2941c.firebasestorage.app",
+ messagingSenderId: "487540204149",
+ appId: "1:487540204149:web:7ab1f9917204ddec804e3c"
 };
+
+// YOUR ADMIN UID
+
+const ADMIN_UID = "PQvB6FNKK7VWZfAU3Z8";
+
+// CONNECT FIREBASE
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
+
+// ELEMENTS
 
 const loginBox = document.getElementById("loginBox");
-const account = document.getElementById("account");
+const dashboard = document.getElementById("dashboard");
 const message = document.getElementById("message");
+const productList = document.getElementById("productList");
 
-document.getElementById("loginForm").addEventListener("submit",
-async function(event){
-  event.preventDefault();
-  message.innerText = "Logging in...";
+let editingId = null;
 
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
+// LOGIN
 
-  try {
-    await signInWithEmailAndPassword(auth,email,password);
-    message.innerText = "";
-  } catch(error) {
-    message.innerText = "Login failed: " + error.message;
-  }
+document.getElementById("loginForm")
+.addEventListener("submit", async (e) => {
+
+ e.preventDefault();
+
+ message.innerText = "Logging in...";
+
+ const email = document.getElementById("email").value;
+ const password = document.getElementById("password").value;
+
+ try {
+
+  await signInWithEmailAndPassword(auth,email,password);
+
+ } catch(error) {
+
+  message.innerText = "Login failed: " + error.message;
+
+ }
+
 });
 
-onAuthStateChanged(auth,(user)=>{
+// AUTH CHECK
+
+onAuthStateChanged(auth, async (user) => {
+
+ if(user && user.uid === ADMIN_UID){
+
+  loginBox.style.display = "none";
+  dashboard.style.display = "block";
+
+  document.getElementById("adminEmail").innerText =
+   "Admin: " + user.email;
+
+  await loadProducts();
+
+ } else {
+
+  dashboard.style.display = "none";
+  loginBox.style.display = "block";
+
   if(user){
-    loginBox.style.display = "none";
-    account.style.display = "block";
-    document.getElementById("userEmail").innerText = user.email;
-    document.getElementById("userUID").innerText = user.uid;
-    message.innerText =
-      "Login হয়েছে। Admin permission যাচাই এখনো বাকি।";
-  } else {
-    loginBox.style.display = "block";
-    account.style.display = "none";
+
+   message.innerText = "You are not authorized as Admin.";
+
+   await signOut(auth);
+
   }
+
+ }
+
 });
 
-document.getElementById("logoutBtn").addEventListener("click",
-async ()=>{
-  await signOut(auth);
-  message.innerText = "Logged out.";
+// LOGOUT
+
+document.getElementById("logoutBtn")
+.addEventListener("click", async () => {
+
+ await signOut(auth);
+
 });
+
+// LOAD PRODUCTS
+
+async function loadProducts(){
+
+ productList.innerHTML = "Loading products...";
+
+ try{
+
+  const snapshot = await getDocs(
+   collection(db,"products")
+  );
+
+  const products = snapshot.docs.map(item => ({
+   id:item.id,
+   ...item.data()
+  }));
+
+  productList.innerHTML = "";
+
+  document.getElementById("productCount").innerText =
+   "Total Products: " + products.length;
+
+  if(products.length === 0){
+
+   productList.innerText = "No products found.";
+
+   return;
+
+  }
+
+  products.forEach(product => {
+
+   const card = document.createElement("div");
+   card.className = "product";
+
+   const img = document.createElement("img");
+   img.src = product.imageUrl || "";
+   img.alt = product.name || "Product";
+   img.onerror = () => {
+    img.style.display = "none";
+   };
+
+   const info = document.createElement("div");
+   info.className = "product-info";
+
+   const title = document.createElement("h3");
+   title.textContent = product.name || "Unnamed";
+
+   const price = document.createElement("p");
+   price.textContent = "Price: ৳" + (product.price || 0);
+
+   const category = document.createElement("p");
+   category.textContent =
+    "Category: " + (product.category || "Other");
+
+   const edit = document.createElement("button");
+   edit.className = "edit";
+   edit.textContent = "EDIT";
+
+   edit.onclick = () => editProduct(product);
+
+   const remove = document.createElement("button");
+   remove.className = "delete";
+   remove.textContent = "DELETE";
+
+   remove.onclick = () => removeProduct(product.id);
+
+   info.append(title,price,category,edit,remove);
+   card.append(img,info);
+   productList.appendChild(card);
+
+  });
+
+ }catch(error){
+
+  productList.innerText =
+   "Error loading products: " + error.message;
+
+ }
+
+}
+
+// ADD OR UPDATE PRODUCT
+
+document.getElementById("productForm")
+.addEventListener("submit", async (e) => {
+
+ e.preventDefault();
+
+ const user = auth.currentUser;
+
+ if(!user || user.uid !== ADMIN_UID){
+  alert("Admin permission required.");
+  return;
+ }
+
+ const product = {
+
+  name: document.getElementById("name").value.trim(),
+
+  price: Number(document.getElementById("price").value),
+
+  category: document.getElementById("category").value,
+
+  description:
+   document.getElementById("description").value.trim(),
+
+  imageUrl: document.getElementById("imageUrl").value.trim()
+
+ };
+
+ const saveBtn = document.getElementById("saveBtn");
+
+ saveBtn.disabled = true;
+ message.innerText = "Saving product...";
+
+ try{
+
+  if(editingId){
+
+   await updateDoc(
+    doc(db,"products",editingId),
+    product
+   );
+
+   message.innerText = "Product updated successfully!";
+
+  }else{
+
+   await addDoc(
+    collection(db,"products"),
+    product
+   );
+
+   message.innerText = "Product added successfully!";
+
+  }
+
+  message.className = "success";
+
+  resetForm();
+  await loadProducts();
+
+ }catch(error){
+
+  message.className = "";
+  message.innerText = "Error: " + error.message;
+
+ }finally{
+
+  saveBtn.disabled = false;
+
+ }
+
+});
+
+// EDIT PRODUCT
+
+function editProduct(product){
+
+ editingId = product.id;
+
+ document.getElementById("name").value =
+  product.name || "";
+
+ document.getElementById("price").value =
+  product.price || "";
+
+ document.getElementById("category").value =
+  product.category || "";
+
+ document.getElementById("description").value =
+  product.description || "";
+
+ document.getElementById("imageUrl").value =
+  product.imageUrl || "";
+
+ document.getElementById("formTitle").innerText =
+  "Edit Product";
+
+ document.getElementById("saveBtn").innerText =
+  "UPDATE PRODUCT";
+
+ document.getElementById("cancelBtn").style.display =
+  "inline-block";
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+// DELETE PRODUCT
+
+async function removeProduct(id){
+
+ if(!confirm("Are you sure you want to delete this product?")){
+  return;
+ }
+
+ try{
+
+  await deleteDoc(doc(db,"products",id));
+
+  alert("Product deleted successfully!");
+
+  await loadProducts();
+
+ }catch(error){
+
+  alert("Delete failed: " + error.message);
+
+ }
+
+}
+
+// RESET FORM
+
+function resetForm(){
+
+ editingId = null;
+
+ document.getElementById("productForm").reset();
+
+ document.getElementById("formTitle").innerText =
+  "Add New Product";
+
+ document.getElementById("saveBtn").innerText =
+  "ADD PRODUCT";
+
+ document.getElementById("cancelBtn").style.display =
+  "none";
+
+}
+
+// CANCEL EDIT
+
+document.getElementById("cancelBtn")
+.addEventListener("click",resetForm);
+
 </script>
 
 </body>
