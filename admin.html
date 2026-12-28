@@ -7,6 +7,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   padding:15px;
@@ -14,6 +15,7 @@ body{
   background:#f3f3f3;
   color:#222;
 }
+
 header{
   background:#171717;
   color:white;
@@ -21,6 +23,7 @@ header{
   text-align:center;
   border-radius:8px;
 }
+
 .panel{
   background:white;
   padding:18px;
@@ -29,6 +32,7 @@ header{
   border-radius:8px;
   box-shadow:0 2px 8px #ddd;
 }
+
 input,select,textarea{
   width:100%;
   padding:12px;
@@ -37,6 +41,7 @@ input,select,textarea{
   border-radius:5px;
   font-size:15px;
 }
+
 button{
   padding:11px 17px;
   border:0;
@@ -46,25 +51,37 @@ button{
   cursor:pointer;
   margin:5px 3px 5px 0;
 }
-button:hover{opacity:.85}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
 .delete{background:#c62828}
 .edit{background:#1769aa}
+
 #dashboard{display:none}
 #loginBox{display:block}
+
 #loginMessage,#message{
-  color:#c62828;
   overflow-wrap:anywhere;
+  color:#c62828;
 }
+
+.success{color:green!important}
+
 table{
   width:100%;
   border-collapse:collapse;
   margin-top:12px;
 }
+
 th,td{
   border:1px solid #ddd;
   padding:9px;
   text-align:left;
 }
+
 th{background:#eee}
 .table-wrap{overflow-x:auto}
 img{max-width:65px}
@@ -122,6 +139,7 @@ img{max-width:65px}
         <option value="">Select Category</option>
         <option value="Men">Men</option>
         <option value="Women">Women</option>
+        <option value="Kids">Kids</option>
         <option value="Shoes">Shoes</option>
         <option value="Bags">Bags</option>
         <option value="Other">Other</option>
@@ -134,7 +152,9 @@ img{max-width:65px}
         placeholder="Product Description"></textarea>
 
       <button type="submit" id="saveBtn">ADD PRODUCT</button>
-      <button type="button" id="cancelBtn" style="display:none">
+
+      <button type="button" id="cancelBtn"
+        style="display:none">
         CANCEL EDIT
       </button>
 
@@ -158,8 +178,11 @@ img{max-width:65px}
             <th>Action</th>
           </tr>
         </thead>
+
         <tbody id="productList">
-          <tr><td colspan="5">Loading...</td></tr>
+          <tr>
+            <td colspan="5">Loading...</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -210,7 +233,6 @@ const db = getFirestore(app);
 const ADMIN_UID = "PQvB6FNKK7VWZfAU3Z8fo4iC8Fs2";
 
 
-
 /* ELEMENTS */
 
 const loginBox = document.getElementById("loginBox");
@@ -218,24 +240,41 @@ const dashboard = document.getElementById("dashboard");
 const loginMessage = document.getElementById("loginMessage");
 const message = document.getElementById("message");
 const productList = document.getElementById("productList");
+const loginBtn = document.getElementById("loginBtn");
+const saveBtn = document.getElementById("saveBtn");
+
 
 /* LOGIN */
 
 document.getElementById("loginForm")
 .addEventListener("submit", async (e) => {
+
   e.preventDefault();
 
+  loginMessage.classList.remove("success");
   loginMessage.innerText = "Logging in...";
+  loginBtn.disabled = true;
 
-  const email = document.getElementById("email").value;
+  const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
   try {
-    await signInWithEmailAndPassword(auth, email, password);
+
+    await signInWithEmailAndPassword(auth,email,password);
+
   } catch(error) {
-    loginMessage.innerText = "Login failed: " + error.message;
+
+    loginMessage.innerText =
+      "Login failed: " + error.message;
+
+  } finally {
+
+    loginBtn.disabled = false;
+
   }
+
 });
+
 
 /* AUTH CHECK */
 
@@ -249,6 +288,8 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("adminEmail").innerText =
       "Admin: " + user.email;
 
+    loginMessage.innerText = "";
+
     await loadProducts();
 
   } else {
@@ -257,12 +298,18 @@ onAuthStateChanged(auth, async (user) => {
     loginBox.style.display = "block";
 
     if(user) {
-      loginMessage.innerText = "You are not authorized as Admin.";
+
+      loginMessage.innerText =
+        "You are not authorized as Admin.";
+
       await signOut(auth);
+
     }
+
   }
 
 });
+
 
 /* LOAD PRODUCTS */
 
@@ -273,27 +320,37 @@ async function loadProducts() {
 
   try {
 
-    const snapshot = await getDocs(collection(db,"products"));
+    const snapshot =
+      await getDocs(collection(db,"products"));
 
     productList.innerHTML = "";
 
     if(snapshot.empty) {
+
       productList.innerHTML =
         '<tr><td colspan="5">No products found.</td></tr>';
+
       return;
+
     }
 
     snapshot.forEach((item) => {
 
       const p = item.data();
+
       const row = document.createElement("tr");
 
       const imageCell = document.createElement("td");
+
       if(p.imageUrl) {
+
         const img = document.createElement("img");
+
         img.src = p.imageUrl;
         img.alt = p.name || "Product";
+
         imageCell.appendChild(img);
+
       }
 
       const nameCell = document.createElement("td");
@@ -308,26 +365,47 @@ async function loadProducts() {
       const actionCell = document.createElement("td");
 
       const editButton = document.createElement("button");
+
       editButton.textContent = "EDIT";
       editButton.className = "edit";
-      editButton.addEventListener("click", () => editProduct(item.id,p));
+
+      editButton.addEventListener("click", () => {
+        editProduct(item.id,p);
+      });
 
       const deleteButton = document.createElement("button");
+
       deleteButton.textContent = "DELETE";
       deleteButton.className = "delete";
-      deleteButton.addEventListener("click", () => removeProduct(item.id));
+
+      deleteButton.addEventListener("click", () => {
+        removeProduct(item.id);
+      });
 
       actionCell.append(editButton,deleteButton);
-      row.append(imageCell,nameCell,priceCell,categoryCell,actionCell);
+
+      row.append(
+        imageCell,
+        nameCell,
+        priceCell,
+        categoryCell,
+        actionCell
+      );
+
       productList.appendChild(row);
 
     });
 
   } catch(error) {
+
     productList.innerHTML =
-      '<tr><td colspan="5">Error: ' + error.message + '</td></tr>';
+      '<tr><td colspan="5">Error: ' +
+      error.message + '</td></tr>';
+
   }
+
 }
+
 
 /* ADD OR UPDATE PRODUCT */
 
@@ -336,51 +414,104 @@ document.getElementById("productForm")
 
   e.preventDefault();
 
-  const id = document.getElementById("productId").value;
+  const id =
+    document.getElementById("productId").value;
 
   const product = {
+
     name: document.getElementById("productName").value.trim(),
-    price: Number(document.getElementById("productPrice").value),
-    category: document.getElementById("productCategory").value,
-    imageUrl: document.getElementById("productImage").value.trim(),
-    description: document.getElementById("productDescription").value.trim()
+
+    price: Number(
+      document.getElementById("productPrice").value
+    ),
+
+    category:
+      document.getElementById("productCategory").value,
+
+    imageUrl:
+      document.getElementById("productImage").value.trim(),
+
+    description:
+      document.getElementById("productDescription").value.trim()
+
   };
+
+  saveBtn.disabled = true;
+  message.classList.remove("success");
+  message.innerText = "Saving product...";
 
   try {
 
     if(id) {
+
       await updateDoc(doc(db,"products",id),product);
-      message.innerText = "Product updated successfully!";
+
+      message.innerText =
+        "Product updated successfully!";
+
     } else {
+
       await addDoc(collection(db,"products"),product);
-      message.innerText = "Product added successfully!";
+
+      message.innerText =
+        "Product added successfully!";
+
     }
 
+    message.classList.add("success");
+
     resetForm();
+
     await loadProducts();
 
   } catch(error) {
-    message.innerText = "Error: " + error.message;
+
+    message.innerText =
+      "Error: " + error.message;
+
+  } finally {
+
+    saveBtn.disabled = false;
+
   }
 
 });
+
 
 /* EDIT PRODUCT */
 
 function editProduct(id,p) {
 
   document.getElementById("productId").value = id;
-  document.getElementById("productName").value = p.name || "";
-  document.getElementById("productPrice").value = p.price ?? "";
-  document.getElementById("productCategory").value = p.category || "";
-  document.getElementById("productImage").value = p.imageUrl || "";
-  document.getElementById("productDescription").value = p.description || "";
 
-  document.getElementById("saveBtn").innerText = "UPDATE PRODUCT";
-  document.getElementById("cancelBtn").style.display = "inline-block";
+  document.getElementById("productName").value =
+    p.name || "";
+
+  document.getElementById("productPrice").value =
+    p.price ?? "";
+
+  document.getElementById("productCategory").value =
+    p.category || "";
+
+  document.getElementById("productImage").value =
+    p.imageUrl || "";
+
+  document.getElementById("productDescription").value =
+    p.description || "";
+
+  saveBtn.innerText = "UPDATE PRODUCT";
+
+  document.getElementById("cancelBtn").style.display =
+    "inline-block";
 
   message.innerText = "Editing product...";
+
+  document.getElementById("productForm").scrollIntoView({
+    behavior:"smooth"
+  });
+
 }
+
 
 /* DELETE PRODUCT */
 
@@ -391,35 +522,63 @@ async function removeProduct(id) {
   }
 
   try {
+
     await deleteDoc(doc(db,"products",id));
-    message.innerText = "Product deleted successfully!";
+
+    message.innerText =
+      "Product deleted successfully!";
+
+    message.classList.add("success");
+
     await loadProducts();
+
   } catch(error) {
-    message.innerText = "Delete failed: " + error.message;
+
+    message.innerText =
+      "Delete failed: " + error.message;
+
   }
+
 }
+
 
 /* RESET FORM */
 
 function resetForm() {
 
   document.getElementById("productForm").reset();
+
   document.getElementById("productId").value = "";
 
-  document.getElementById("saveBtn").innerText = "ADD PRODUCT";
-  document.getElementById("cancelBtn").style.display = "none";
+  saveBtn.innerText = "ADD PRODUCT";
+
+  document.getElementById("cancelBtn").style.display =
+    "none";
+
 }
+
 
 /* CANCEL EDIT */
 
 document.getElementById("cancelBtn")
 .addEventListener("click",resetForm);
 
+
 /* LOGOUT */
 
 document.getElementById("logoutBtn")
 .addEventListener("click", async () => {
-  await signOut(auth);
+
+  try {
+
+    await signOut(auth);
+
+  } catch(error) {
+
+    alert("Logout failed: " + error.message);
+
+  }
+
 });
 
 </script>
