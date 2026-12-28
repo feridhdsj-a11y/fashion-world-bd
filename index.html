@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Fashion World BD | Premium Fashion Store</title>
+<title>Fashion World BD | Luxury Fashion</title>
 
 <style>
 * {
@@ -13,316 +13,516 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
+  background: #171715;
+  color: #eee9df;
   font-family: Arial, sans-serif;
-  background: #f7f6f2;
-  color: #222;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button { font-family: inherit; }
+
+/* TOP BAR */
+
+.topbar {
+  background: #252522;
+  color: #d6c9a9;
+  text-align: center;
+  padding: 10px;
+  font-size: 11px;
+  letter-spacing: 1px;
 }
 
 /* HEADER */
 
 header {
-  background: #111;
-  color: #fff;
-  text-align: center;
-  padding: 28px 15px;
-  border-bottom: 3px solid #c69a45;
+  background: #171715;
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #393832;
 }
 
-header h1 {
-  font-size: 30px;
+.logo {
+  font-family: Georgia, serif;
+  font-size: 24px;
   letter-spacing: 3px;
+  color: #e8ddc6;
 }
 
-header p {
-  color: #d6b779;
-  margin-top: 8px;
+.logo span {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #b8a77e;
+  margin-top: 6px;
+}
+
+.header-links {
+  display: flex;
+  gap: 20px;
+  font-size: 12px;
+  color: #c9c4b8;
 }
 
 /* NAVIGATION */
 
 nav {
-  background: #1c1c1c;
-  padding: 15px 10px;
-  text-align: center;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 16px;
+  background: #1d1d1a;
+  border-bottom: 1px solid #393832;
+  font-size: 12px;
+  letter-spacing: 1px;
 }
 
 nav a {
-  color: white;
-  text-decoration: none;
-  margin: 8px 12px;
-  font-weight: bold;
-  display: inline-block;
-  transition: color .3s;
+  color: #ddd7c9;
 }
 
-nav a:hover {
-  color: #d5a34b;
+nav a:hover,
+.header-links a:hover {
+  color: #d9c59b;
 }
 
-/* LUXURY FASHION BANNER */
+/* HERO */
 
 .hero {
-  background:
-    linear-gradient(
-      90deg,
-      rgba(0,0,0,.78),
-      rgba(0,0,0,.15)
-    ),
-    url("fashion-banner.png") center/cover no-repeat;
-
-  color: white;
-  text-align: left;
-  padding: 100px 8%;
-  min-height: 430px;
+  min-height: 480px;
   display: flex;
   align-items: center;
+  padding: 60px 9%;
+  background:
+    linear-gradient(90deg, rgba(15,15,14,.95), rgba(15,15,14,.25)),
+    url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85")
+    center 35% / cover no-repeat;
 }
 
 .hero-content {
-  max-width: 550px;
+  max-width: 520px;
 }
 
-.hero-content span {
-  color: #e5bd72;
+.eyebrow {
+  color: #c9b68d;
+  font-size: 11px;
   letter-spacing: 4px;
-  font-size: 13px;
-  font-weight: bold;
+  margin-bottom: 22px;
 }
 
-.hero h2 {
-  font-size: 52px;
-  margin: 20px 0;
-  color: white;
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: normal;
+  line-height: 1.08;
+  margin-bottom: 20px;
 }
 
 .hero p {
-  color: white;
+  color: #d0cabe;
+  line-height: 1.8;
   margin-bottom: 28px;
-  font-size: 18px;
+  font-size: 14px;
 }
 
-/* BUTTON */
-
-.btn {
+.gold-btn {
   display: inline-block;
-  background: #d5a34b;
-  color: #111;
-  padding: 13px 24px;
+  background: #d8c9a6;
+  color: #171715;
+  padding: 13px 25px;
+  font-size: 11px;
+  letter-spacing: 2px;
   border: none;
-  border-radius: 5px;
   cursor: pointer;
   font-weight: bold;
-  text-decoration: none;
-  transition: .3s;
 }
 
-.btn:hover {
-  background: #f0c66f;
-  transform: translateY(-2px);
+.gold-btn:hover {
+  background: #eee2c6;
+}
+
+/* FEATURES */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  border-bottom: 1px solid #393832;
+  border-top: 1px solid #393832;
+  padding: 19px 10px;
+  gap: 10px;
+}
+
+.features div {
+  color: #d8c9a6;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* SECTION HEADINGS */
+
+.section {
+  padding: 65px 6%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  gap: 15px;
+}
+
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 27px;
+  letter-spacing: 1px;
+}
+
+.section-heading a {
+  color: #c9b68d;
+  font-size: 11px;
+}
+
+/* COLLECTIONS */
+
+.collections {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.collection-card {
+  position: relative;
+  height: 330px;
+  overflow: hidden;
+  background: #292925;
+}
+
+.collection-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.collection-card:hover img {
+  transform: scale(1.06);
+}
+
+.collection-info {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 25px 18px;
+  background: linear-gradient(transparent, rgba(0,0,0,.85));
+}
+
+.collection-info h3 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: normal;
+  margin-bottom: 10px;
+}
+
+.collection-info a {
+  color: #e2d1aa;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* EDITORIAL */
+
+.editorial {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+}
+
+.editorial img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.editorial-text {
+  background: #24241f;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.editorial-text small {
+  color: #c9b68d;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.editorial-text h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.editorial-text p {
+  color: #bbb5a9;
+  line-height: 1.8;
+  font-size: 13px;
 }
 
 /* SEARCH */
 
 .search {
-  padding: 35px 15px 15px;
-  text-align: center;
+  max-width: 550px;
+  margin: 0 auto 35px;
 }
 
 .search input {
-  padding: 15px;
-  width: 90%;
-  max-width: 500px;
-  border: 1px solid #ddd;
-  border-radius: 25px;
+  width: 100%;
+  padding: 15px 20px;
+  border: 1px solid #575347;
+  background: #24241f;
+  color: white;
   outline: none;
-  font-size: 15px;
-  box-shadow: 0 3px 12px #0000000d;
+  font-size: 14px;
 }
 
 .search input:focus {
-  border-color: #c69a45;
+  border-color: #d8c9a6;
 }
 
 /* PRODUCTS */
 
-h2.section-title {
-  text-align: center;
-  margin: 35px 0 20px;
-  font-size: 28px;
-}
-
 .products {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 25px;
-  padding: 25px;
-  max-width: 1150px;
-  margin: auto;
+  gap: 20px;
 }
 
 .card {
-  background: white;
-  border-radius: 12px;
+  background: #24241f;
   overflow: hidden;
-  box-shadow: 0 4px 18px #00000012;
+  padding-bottom: 18px;
   text-align: center;
-  padding-bottom: 22px;
-  transition: .3s;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 10px 25px #00000020;
+  border: 1px solid #393832;
 }
 
 .card img {
   width: 100%;
-  height: 230px;
+  height: 260px;
   object-fit: cover;
-  display: block;
-  background: #eee;
+  background: #333;
 }
 
 .no-image {
-  height: 230px;
+  height: 260px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #eee;
-  color: #777;
+  color: #aaa;
+  background: #333;
 }
 
 .card h3 {
-  margin: 17px 10px 10px;
+  font-family: Georgia, serif;
   font-size: 18px;
+  font-weight: normal;
+  margin: 17px 10px 8px;
 }
 
 .category {
   display: inline-block;
-  background: #f5ead5;
-  color: #79551c;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 13px;
+  color: #c9b68d;
+  font-size: 11px;
   margin: 5px;
 }
 
 .description {
-  color: #777;
-  font-size: 14px;
+  color: #aaa59b;
+  font-size: 12px;
   line-height: 1.6;
-  padding: 8px 14px;
-  min-height: 50px;
+  padding: 8px 12px;
+  min-height: 45px;
 }
 
 .price {
-  color: #b37b22;
+  color: #dfc99b;
+  font-size: 19px;
+  margin: 10px;
   font-weight: bold;
-  margin: 12px;
-  font-size: 21px;
 }
 
-.card button {
-  margin: 5px;
+.card .gold-btn {
+  margin-top: 8px;
+}
+
+/* STATUS */
+
+#status {
+  text-align: center;
+  color: #c9b68d;
+  padding: 15px;
+  font-size: 13px;
 }
 
 /* CART */
 
 .cart {
-  background: #eeeae2;
+  background: #24241f;
+  padding: 45px 6%;
   text-align: center;
-  padding: 35px 15px;
-  margin-top: 35px;
+  border-top: 1px solid #393832;
 }
 
 .cart h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 28px;
   margin-bottom: 20px;
 }
 
 .cart-row {
-  padding: 12px;
-  border-bottom: 1px solid #ccc;
+  padding: 13px;
+  border-bottom: 1px solid #49463c;
 }
 
 .cart-row button {
-  margin-left: 10px;
+  background: #d8c9a6;
+  color: #171715;
+  border: none;
   padding: 6px 12px;
+  margin-left: 10px;
   cursor: pointer;
 }
 
 #total {
+  color: #dfc99b;
   margin-top: 20px;
-  color: #9a6b20;
 }
 
 /* ORDER */
 
 .order {
   text-align: center;
-  padding: 45px 15px;
-  background: white;
+  padding: 55px 15px;
 }
 
 .order h2 {
-  margin-bottom: 12px;
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 28px;
+  margin-bottom: 15px;
 }
 
 .order p {
-  color: #666;
-  margin: 8px;
+  color: #aaa59b;
+  margin: 9px;
+  font-size: 13px;
 }
 
 /* FOOTER */
 
 footer {
-  background: #111;
-  color: white;
+  background: #10100f;
+  border-top: 1px solid #49463c;
   text-align: center;
-  padding: 25px;
-  border-top: 3px solid #c69a45;
+  padding: 30px 15px;
 }
 
-#status {
-  text-align: center;
-  padding: 15px;
-  color: #555;
+footer h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
 }
 
-/* MOBILE DESIGN */
+footer p {
+  color: #aaa59b;
+  font-size: 12px;
+  margin-top: 10px;
+}
 
-@media(max-width: 500px) {
+/* MOBILE */
 
-  header h1 {
-    font-size: 23px;
+@media(max-width: 650px) {
+
+  header {
+    padding: 18px 12px;
+    flex-direction: column;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .header-links {
+    gap: 15px;
+  }
+
+  nav {
+    gap: 16px;
+    font-size: 10px;
   }
 
   .hero {
-    min-height: 350px;
-    padding: 55px 22px;
-    background-position: center;
+    min-height: 390px;
+    padding: 45px 22px;
+    background-position: 60% center;
   }
 
-  .hero h2 {
-    font-size: 32px;
+  .hero h1 {
+    font-size: 39px;
   }
 
-  nav a {
-    margin: 7px;
-    font-size: 13px;
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 18px;
+  }
+
+  .section {
+    padding: 42px 15px;
+  }
+
+  .section-heading h2 {
+    font-size: 22px;
+  }
+
+  .collections {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-card {
+    height: 300px;
+  }
+
+  .editorial {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial img {
+    height: 250px;
+  }
+
+  .editorial-text {
+    padding: 25px;
   }
 
   .products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    padding: 12px;
   }
 
   .card img,
@@ -335,16 +535,16 @@ footer {
   }
 
   .description {
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .price {
-    font-size: 18px;
+    font-size: 16px;
   }
 
-  .card .btn {
-    padding: 10px 12px;
-    font-size: 12px;
+  .card .gold-btn {
+    padding: 10px;
+    font-size: 10px;
   }
 }
 </style>
@@ -352,59 +552,156 @@ footer {
 
 <body>
 
-<!-- HEADER -->
+<div class="topbar">
+  PREMIUM FASHION · SECURE PAYMENT · 24/7 SUPPORT
+</div>
 
 <header>
-  <h1>FASHION WORLD BD</h1>
-  <p>Your Style, Your Fashion.</p>
+  <div class="logo">
+    FASHION WORLD BD
+    <span>PREMIUM FASHION STORE</span>
+  </div>
+
+  <div class="header-links">
+    <a href="#collection">Collections</a>
+    <a href="#cart">Cart 🛒</a>
+    <a href="admin.html">Admin</a>
+  </div>
 </header>
 
-<!-- NAVIGATION -->
-
 <nav>
-  <a href="#">Home</a>
-  <a href="#collection">Men</a>
-  <a href="#collection">Women</a>
-  <a href="#collection">Shoes</a>
-  <a href="#collection">Bags</a>
-  <a href="#cart">Cart 🛒</a>
+  <a href="#">HOME</a>
+  <a href="#men">MEN</a>
+  <a href="#women">WOMEN</a>
+  <a href="#kids">KIDS</a>
+  <a href="#collection">COLLECTIONS</a>
+  <a href="#cart">SHOPPING CART</a>
 </nav>
 
-<!-- LUXURY BANNER -->
+<!-- HERO BANNER -->
 
 <section class="hero">
   <div class="hero-content">
-    <span>NEW SEASON COLLECTION</span>
-    <h2>Discover Your Style</h2>
-    <p>Experience Premium Western Fashion</p>
-    <a href="#collection" class="btn">SHOP NOW</a>
+    <div class="eyebrow">NEW SEASON · NEW STYLE</div>
+    <h1>Discover The New Era Of Luxury</h1>
+    <p>
+      Explore premium fashion and discover a style
+      that makes every moment special.
+    </p>
+    <a href="#collection" class="gold-btn">SHOP NOW →</a>
   </div>
 </section>
 
-<!-- SEARCH -->
+<!-- FEATURES -->
 
-<div class="search">
-  <input
-    type="text"
-    id="search"
-    placeholder="Search products..."
-  >
+<div class="features">
+  <div>✦ PREMIUM QUALITY</div>
+  <div>↻ EASY RETURN</div>
+  <div>♢ SECURE PAYMENT</div>
+  <div>✧ 24/7 SUPPORT</div>
 </div>
 
-<!-- COLLECTION -->
+<!-- COLLECTIONS -->
 
-<h2 class="section-title" id="collection">
-  Our Collection
-</h2>
+<section class="section" id="collection">
 
-<p id="status">Loading products...</p>
+  <div class="section-heading">
+    <h2>Curated Collections</h2>
+    <a href="#products">VIEW ALL →</a>
+  </div>
 
-<div class="products" id="products"></div>
+  <div class="collections">
+
+    <div class="collection-card" id="men">
+      <img
+        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85"
+        alt="Men's fashion"
+        loading="lazy"
+      >
+      <div class="collection-info">
+        <h3>Men's Fashion</h3>
+        <a href="#products">EXPLORE COLLECTION →</a>
+      </div>
+    </div>
+
+    <div class="collection-card" id="women">
+      <img
+        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85"
+        alt="Women's fashion"
+        loading="lazy"
+      >
+      <div class="collection-info">
+        <h3>Women's Fashion</h3>
+        <a href="#products">EXPLORE COLLECTION →</a>
+      </div>
+    </div>
+
+    <div class="collection-card" id="kids">
+      <img
+        src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=85"
+        alt="Kids fashion"
+        loading="lazy"
+      >
+      <div class="collection-info">
+        <h3>Kids' Fashion</h3>
+        <a href="#products">EXPLORE COLLECTION →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDITORIAL -->
+
+<section class="section">
+  <div class="editorial">
+
+    <img
+      src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85"
+      alt="Luxury fashion editorial"
+      loading="lazy"
+    >
+
+    <div class="editorial-text">
+      <small>THE FASHION JOURNAL</small>
+      <h2>Style Is A Way To Express Yourself</h2>
+      <p>
+        Discover timeless looks, modern collections
+        and premium fashion for every occasion.
+        Find your own style with Fashion World BD.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRODUCT SECTION -->
+
+<section class="section" id="products">
+
+  <div class="section-heading">
+    <h2>Our Latest Collection</h2>
+    <a href="#products">NEW ARRIVALS</a>
+  </div>
+
+  <div class="search">
+    <input
+      type="text"
+      id="search"
+      placeholder="Search products..."
+    >
+  </div>
+
+  <p id="status">Loading products...</p>
+
+  <div class="products" id="productList"></div>
+
+</section>
 
 <!-- CART -->
 
 <section class="cart" id="cart">
-  <h2>Shopping Cart 🛒</h2>
+  <h2>Your Shopping Bag 🛒</h2>
   <div id="cartItems">Your cart is empty.</div>
   <h3 id="total">Total: ৳0</h3>
 </section>
@@ -412,14 +709,16 @@ footer {
 <!-- ORDER -->
 
 <section class="order">
-  <h2>Want to Order?</h2>
-  <p>Contact us for your fashion orders.</p>
-  <p>WhatsApp ordering will be activated later.</p>
+  <h2>Make Your Style Yours</h2>
+  <p>Discover premium fashion at Fashion World BD.</p>
+  <p>For orders and assistance, contact our store.</p>
 </section>
 
 <!-- FOOTER -->
 
 <footer>
+  <h2>FASHION WORLD BD</h2>
+  <p>YOUR STYLE · YOUR FASHION</p>
   <p>© 2026 Fashion World BD. All Rights Reserved.</p>
 </footer>
 
@@ -451,20 +750,16 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-/* VARIABLES */
-
 let cart = [];
 let allProducts = [];
 
-const container = document.getElementById("products");
+const container = document.getElementById("productList");
 const status = document.getElementById("status");
 
 /* LOAD PRODUCTS */
 
 async function loadProducts() {
-
   try {
-
     const snapshot = await getDocs(
       collection(db, "products")
     );
@@ -481,9 +776,7 @@ async function loadProducts() {
       : "No products found.";
 
   } catch (error) {
-
     console.error(error);
-
     status.innerText =
       "Products could not load. Please check connection.";
   }
@@ -492,7 +785,6 @@ async function loadProducts() {
 /* DISPLAY PRODUCTS */
 
 function displayProducts(products) {
-
   container.innerHTML = "";
 
   if (products.length === 0) {
@@ -501,7 +793,6 @@ function displayProducts(products) {
   }
 
   products.forEach(product => {
-
     const name = product.name || "Unnamed Product";
     const price = Number(product.price) || 0;
     const category = product.category || "General";
@@ -519,28 +810,23 @@ function displayProducts(products) {
     card.className = "card";
 
     if (image) {
-
       const img = document.createElement("img");
       img.src = image;
       img.alt = name;
+      img.loading = "lazy";
 
       img.onerror = () => {
-
         const placeholder = document.createElement("div");
         placeholder.className = "no-image";
         placeholder.textContent = "Image not available";
-
         img.replaceWith(placeholder);
       };
 
       card.appendChild(img);
-
     } else {
-
       const placeholder = document.createElement("div");
       placeholder.className = "no-image";
       placeholder.textContent = "No Product Image";
-
       card.appendChild(placeholder);
     }
 
@@ -560,8 +846,8 @@ function displayProducts(products) {
     priceElement.textContent = "৳" + price;
 
     const button = document.createElement("button");
-    button.className = "btn";
-    button.textContent = "Add to Cart";
+    button.className = "gold-btn";
+    button.textContent = "ADD TO CART";
 
     button.addEventListener("click", () => {
       addCart(product.id);
@@ -579,21 +865,17 @@ function displayProducts(products) {
   });
 }
 
-/* PRODUCT SEARCH */
+/* SEARCH */
 
 document.getElementById("search").addEventListener(
   "input",
   function() {
-
     const value = this.value.toLowerCase();
 
     const filtered = allProducts.filter(product => {
-
       const name = (product.name || "").toLowerCase();
-
       const category =
         (product.category || "").toLowerCase();
-
       const description =
         (product.description || "").toLowerCase();
 
@@ -609,10 +891,7 @@ document.getElementById("search").addEventListener(
 /* ADD TO CART */
 
 function addCart(id) {
-
-  const product = allProducts.find(
-    item => item.id === id
-  );
+  const product = allProducts.find(item => item.id === id);
 
   if (!product) return;
 
@@ -623,7 +902,6 @@ function addCart(id) {
 /* SHOW CART */
 
 function showCart() {
-
   const cartItems = document.getElementById("cartItems");
   const totalElement = document.getElementById("total");
 
@@ -632,13 +910,9 @@ function showCart() {
   let total = 0;
 
   if (cart.length === 0) {
-
     cartItems.textContent = "Your cart is empty.";
-
   } else {
-
     cart.forEach((item, index) => {
-
       const price = Number(item.price) || 0;
       total += price;
 
@@ -646,15 +920,12 @@ function showCart() {
       row.className = "cart-row";
 
       const text = document.createElement("span");
-
-      text.textContent =
-        item.name + " - ৳" + price + " ";
+      text.textContent = item.name + " - ৳" + price + " ";
 
       const remove = document.createElement("button");
       remove.textContent = "Remove";
 
       remove.onclick = () => {
-
         cart.splice(index, 1);
         showCart();
       };
@@ -667,7 +938,7 @@ function showCart() {
   totalElement.textContent = "Total: ৳" + total;
 }
 
-/* START WEBSITE */
+/* START */
 
 loadProducts();
 
