@@ -763,21 +763,35 @@ footer p {
 </section>
 
 <!-- ORDER -->
+<section class="order" id="order">
+  <h2>Place Your Order</h2>
 
-<section class="order">
+  <form id="orderForm">
+    <input
+      type="text"
+      id="customerName"
+      placeholder="Your Full Name"
+      required
+    >
 
-  <h2>Make Your Style Yours</h2>
+    <input
+      type="tel"
+      id="customerPhone"
+      placeholder="Mobile Number"
+      required
+    >
 
-  <p>
-    Discover premium fashion at Fashion World BD.
-  </p>
+    <textarea
+      id="customerAddress"
+      placeholder="Full Delivery Address"
+      required
+    ></textarea>
 
-  <p>
-    For orders and assistance, contact our store.
-  </p>
+    <button type="submit">CONFIRM ORDER</button>
+  </form>
 
+  <p id="orderMessage"></p>
 </section>
-
 <!-- FOOTER -->
 
 <footer>
