@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,148 +8,163 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f5f5f5;
- color:#222;
+  margin:0;
+  padding:15px;
+  font-family:Arial,sans-serif;
+  background:#f3f3f3;
+  color:#222;
 }
 header{
- background:#171717;
- color:white;
- padding:20px;
- text-align:center;
-}
-.container{
- max-width:950px;
- margin:25px auto;
- padding:15px;
+  background:#171717;
+  color:white;
+  padding:20px;
+  text-align:center;
+  border-radius:8px;
 }
 .panel{
- background:white;
- padding:22px;
- margin-bottom:20px;
- border-radius:12px;
- box-shadow:0 3px 12px #ddd;
+  background:white;
+  padding:18px;
+  margin:18px auto;
+  max-width:850px;
+  border-radius:8px;
+  box-shadow:0 2px 8px #ddd;
 }
-input,textarea,select{
- width:100%;
- padding:13px;
- margin:8px 0;
- border:1px solid #ccc;
- border-radius:6px;
- font-size:15px;
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  border:1px solid #ccc;
+  border-radius:5px;
+  font-size:15px;
 }
 button{
- padding:12px 18px;
- border:0;
- border-radius:6px;
- background:#b8863b;
- color:white;
- cursor:pointer;
- margin:5px 3px;
- font-weight:bold;
+  padding:11px 17px;
+  border:0;
+  border-radius:5px;
+  background:#171717;
+  color:white;
+  cursor:pointer;
+  margin:5px 3px 5px 0;
 }
-button.delete{background:#c62828}
-button.edit{background:#2563a6}
-button.logout{background:#555}
-.product{
- border:1px solid #ddd;
- padding:12px;
- margin:12px 0;
- border-radius:9px;
- display:flex;
- align-items:center;
- gap:15px;
- flex-wrap:wrap;
+button:hover{opacity:.85}
+.delete{background:#c62828}
+.edit{background:#1769aa}
+#dashboard{display:none}
+#loginBox{display:block}
+#loginMessage,#message{
+  color:#c62828;
+  overflow-wrap:anywhere;
 }
-.product img{
- width:90px;
- height:90px;
- object-fit:cover;
- border-radius:7px;
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:12px;
 }
-.product-info{flex:1;min-width:150px}
-#dashboard,#loginBox{display:none}
-#message{padding:10px;color:#b00020}
-.success{color:green!important}
-h2{margin-top:0}
+th,td{
+  border:1px solid #ddd;
+  padding:9px;
+  text-align:left;
+}
+th{background:#eee}
+.table-wrap{overflow-x:auto}
+img{max-width:65px}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>FASHION WORLD BD</h1>
-<p>Admin Dashboard</p>
+  <h1>FASHION WORLD BD</h1>
+  <p>Admin Dashboard</p>
 </header>
 
-<div class="container">
-
+<!-- LOGIN -->
 <div class="panel" id="loginBox">
-<h2>Admin Login</h2>
-<form id="loginForm">
-<input type="email" id="email"
-placeholder="Admin Email" required>
-<input type="password" id="password"
-placeholder="Admin Password" required>
-<button type="submit">LOGIN</button>
-</form>
+  <h2>Admin Login</h2>
+
+  <form id="loginForm">
+    <input type="email" id="email"
+      placeholder="Admin Email" required>
+
+    <input type="password" id="password"
+      placeholder="Admin Password" required>
+
+    <button type="submit" id="loginBtn">LOGIN</button>
+  </form>
+
+  <p id="loginMessage"></p>
 </div>
 
+<!-- DASHBOARD -->
 <div id="dashboard">
 
-<div class="panel">
-<h2>Welcome Admin</h2>
-<p id="adminEmail"></p>
-<button class="logout" id="logoutBtn">LOGOUT</button>
-</div>
+  <div class="panel">
+    <h2>Welcome Admin</h2>
+    <p id="adminEmail"></p>
+    <button id="logoutBtn">LOGOUT</button>
+  </div>
 
-<div class="panel">
-<h2 id="formTitle">Add New Product</h2>
+  <!-- ADD PRODUCT -->
+  <div class="panel">
+    <h2>Add New Product</h2>
 
-<form id="productForm">
+    <form id="productForm">
 
-<input type="text" id="name"
-placeholder="Product Name" required>
+      <input type="hidden" id="productId">
 
-<input type="number" id="price"
-placeholder="Product Price" min="0" step="0.01" required>
+      <input type="text" id="productName"
+        placeholder="Product Name" required>
 
-<select id="category" required>
-<option value="">Select Category</option>
-<option value="Men">Men</option>
-<option value="Women">Women</option>
-<option value="Shoes">Shoes</option>
-<option value="Bags">Bags</option>
-<option value="Other">Other</option>
-</select>
+      <input type="number" id="productPrice"
+        placeholder="Product Price" min="0" required>
 
-<textarea id="description"
-placeholder="Product Description"></textarea>
+      <select id="productCategory" required>
+        <option value="">Select Category</option>
+        <option value="Men">Men</option>
+        <option value="Women">Women</option>
+        <option value="Shoes">Shoes</option>
+        <option value="Bags">Bags</option>
+        <option value="Other">Other</option>
+      </select>
 
-<input type="url" id="imageUrl"
-placeholder="Product Image URL" required>
+      <input type="url" id="productImage"
+        placeholder="Product Image URL">
 
-<button type="submit" id="saveBtn">
-ADD PRODUCT
-</button>
+      <textarea id="productDescription"
+        placeholder="Product Description"></textarea>
 
-<button type="button" id="cancelBtn"
-class="logout" style="display:none">
-CANCEL EDIT
-</button>
+      <button type="submit" id="saveBtn">ADD PRODUCT</button>
+      <button type="button" id="cancelBtn" style="display:none">
+        CANCEL EDIT
+      </button>
 
-</form>
-<p id="message"></p>
-</div>
+    </form>
 
-<div class="panel">
-<h2>All Products</h2>
-<p id="productCount">Loading...</p>
-<div id="productList"></div>
-</div>
+    <p id="message"></p>
+  </div>
 
-</div>
+  <!-- PRODUCT LIST -->
+  <div class="panel">
+    <h2>All Products</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="productList">
+          <tr><td colspan="5">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
 </div>
 
 <script type="module">
@@ -158,355 +173,253 @@ import { initializeApp }
 from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
- getAuth,
- signInWithEmailAndPassword,
- onAuthStateChanged,
- signOut
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
 }
 from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
- getFirestore,
- collection,
- getDocs,
- addDoc,
- doc,
- updateDoc,
- deleteDoc
+  getFirestore,
+  collection,
+  getDocs,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  doc
 }
 from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-// FIREBASE CONFIG
+/* FIREBASE CONFIG */
 
 const firebaseConfig = {
- apiKey: "AIzaSyBl_39LNS85iem54QBhNgnyIWERSpqhVtw",
- authDomain: "fashion-world-bd-2941c.firebaseapp.com",
- projectId: "fashion-world-bd-2941c",
- storageBucket: "fashion-world-bd-2941c.firebasestorage.app",
- messagingSenderId: "487540204149",
- appId: "1:487540204149:web:7ab1f9917204ddec804e3c"
+  apiKey: "PASTE_YOUR_API_KEY",
+  authDomain: "fashion-world-bd-2941c.firebaseapp.com",
+  projectId: "fashion-world-bd-2941c",
+  storageBucket: "fashion-world-bd-2941c.firebasestorage.app",
+  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
+  appId: "PASTE_YOUR_APP_ID"
 };
-
-// YOUR ADMIN UID
-
-const ADMIN_UID = "PQvB6FNKK7VWZfAU3Z8fo4iC8Fs2";
-
-// CONNECT FIREBASE
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// ELEMENTS
+/* YOUR ADMIN UID */
+
+const ADMIN_UID = "PQvB6FNKK7VWZfAU3Z8fo4iC8Fs2";
+
+/* ELEMENTS */
 
 const loginBox = document.getElementById("loginBox");
 const dashboard = document.getElementById("dashboard");
+const loginMessage = document.getElementById("loginMessage");
 const message = document.getElementById("message");
 const productList = document.getElementById("productList");
 
-let editingId = null;
-
-// LOGIN
+/* LOGIN */
 
 document.getElementById("loginForm")
 .addEventListener("submit", async (e) => {
+  e.preventDefault();
 
- e.preventDefault();
+  loginMessage.innerText = "Logging in...";
 
- message.innerText = "Logging in...";
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
 
- const email = document.getElementById("email").value;
- const password = document.getElementById("password").value;
-
- try {
-
-  await signInWithEmailAndPassword(auth,email,password);
-
- } catch(error) {
-
-  message.innerText = "Login failed: " + error.message;
-
- }
-
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch(error) {
+    loginMessage.innerText = "Login failed: " + error.message;
+  }
 });
 
-// AUTH CHECK
+/* AUTH CHECK */
 
 onAuthStateChanged(auth, async (user) => {
 
- if(user && user.uid === ADMIN_UID){
+  if(user && user.uid === ADMIN_UID) {
 
-  loginBox.style.display = "none";
-  dashboard.style.display = "block";
+    loginBox.style.display = "none";
+    dashboard.style.display = "block";
 
-  document.getElementById("adminEmail").innerText =
-   "Admin: " + user.email;
+    document.getElementById("adminEmail").innerText =
+      "Admin: " + user.email;
 
-  await loadProducts();
+    await loadProducts();
 
- } else {
+  } else {
 
-  dashboard.style.display = "none";
-  loginBox.style.display = "block";
+    dashboard.style.display = "none";
+    loginBox.style.display = "block";
 
-  if(user){
-
-   message.innerText = "You are not authorized as Admin.";
-
-   await signOut(auth);
-
+    if(user) {
+      loginMessage.innerText = "You are not authorized as Admin.";
+      await signOut(auth);
+    }
   }
-
- }
 
 });
 
-// LOGOUT
+/* LOAD PRODUCTS */
 
-document.getElementById("logoutBtn")
-.addEventListener("click", async () => {
+async function loadProducts() {
 
- await signOut(auth);
+  productList.innerHTML =
+    '<tr><td colspan="5">Loading...</td></tr>';
 
-});
+  try {
 
-// LOAD PRODUCTS
+    const snapshot = await getDocs(collection(db,"products"));
 
-async function loadProducts(){
+    productList.innerHTML = "";
 
- productList.innerHTML = "Loading products...";
+    if(snapshot.empty) {
+      productList.innerHTML =
+        '<tr><td colspan="5">No products found.</td></tr>';
+      return;
+    }
 
- try{
+    snapshot.forEach((item) => {
 
-  const snapshot = await getDocs(
-   collection(db,"products")
-  );
+      const p = item.data();
+      const row = document.createElement("tr");
 
-  const products = snapshot.docs.map(item => ({
-   id:item.id,
-   ...item.data()
-  }));
+      const imageCell = document.createElement("td");
+      if(p.imageUrl) {
+        const img = document.createElement("img");
+        img.src = p.imageUrl;
+        img.alt = p.name || "Product";
+        imageCell.appendChild(img);
+      }
 
-  productList.innerHTML = "";
+      const nameCell = document.createElement("td");
+      nameCell.textContent = p.name || "";
 
-  document.getElementById("productCount").innerText =
-   "Total Products: " + products.length;
+      const priceCell = document.createElement("td");
+      priceCell.textContent = "৳" + (p.price ?? "");
 
-  if(products.length === 0){
+      const categoryCell = document.createElement("td");
+      categoryCell.textContent = p.category || "";
 
-   productList.innerText = "No products found.";
+      const actionCell = document.createElement("td");
 
-   return;
+      const editButton = document.createElement("button");
+      editButton.textContent = "EDIT";
+      editButton.className = "edit";
+      editButton.addEventListener("click", () => editProduct(item.id,p));
 
+      const deleteButton = document.createElement("button");
+      deleteButton.textContent = "DELETE";
+      deleteButton.className = "delete";
+      deleteButton.addEventListener("click", () => removeProduct(item.id));
+
+      actionCell.append(editButton,deleteButton);
+      row.append(imageCell,nameCell,priceCell,categoryCell,actionCell);
+      productList.appendChild(row);
+
+    });
+
+  } catch(error) {
+    productList.innerHTML =
+      '<tr><td colspan="5">Error: ' + error.message + '</td></tr>';
   }
-
-  products.forEach(product => {
-
-   const card = document.createElement("div");
-   card.className = "product";
-
-   const img = document.createElement("img");
-   img.src = product.imageUrl || "";
-   img.alt = product.name || "Product";
-   img.onerror = () => {
-    img.style.display = "none";
-   };
-
-   const info = document.createElement("div");
-   info.className = "product-info";
-
-   const title = document.createElement("h3");
-   title.textContent = product.name || "Unnamed";
-
-   const price = document.createElement("p");
-   price.textContent = "Price: ৳" + (product.price || 0);
-
-   const category = document.createElement("p");
-   category.textContent =
-    "Category: " + (product.category || "Other");
-
-   const edit = document.createElement("button");
-   edit.className = "edit";
-   edit.textContent = "EDIT";
-
-   edit.onclick = () => editProduct(product);
-
-   const remove = document.createElement("button");
-   remove.className = "delete";
-   remove.textContent = "DELETE";
-
-   remove.onclick = () => removeProduct(product.id);
-
-   info.append(title,price,category,edit,remove);
-   card.append(img,info);
-   productList.appendChild(card);
-
-  });
-
- }catch(error){
-
-  productList.innerText =
-   "Error loading products: " + error.message;
-
- }
-
 }
 
-// ADD OR UPDATE PRODUCT
+/* ADD OR UPDATE PRODUCT */
 
 document.getElementById("productForm")
 .addEventListener("submit", async (e) => {
 
- e.preventDefault();
+  e.preventDefault();
 
- const user = auth.currentUser;
+  const id = document.getElementById("productId").value;
 
- if(!user || user.uid !== ADMIN_UID){
-  alert("Admin permission required.");
-  return;
- }
+  const product = {
+    name: document.getElementById("productName").value.trim(),
+    price: Number(document.getElementById("productPrice").value),
+    category: document.getElementById("productCategory").value,
+    imageUrl: document.getElementById("productImage").value.trim(),
+    description: document.getElementById("productDescription").value.trim()
+  };
 
- const product = {
+  try {
 
-  name: document.getElementById("name").value.trim(),
+    if(id) {
+      await updateDoc(doc(db,"products",id),product);
+      message.innerText = "Product updated successfully!";
+    } else {
+      await addDoc(collection(db,"products"),product);
+      message.innerText = "Product added successfully!";
+    }
 
-  price: Number(document.getElementById("price").value),
+    resetForm();
+    await loadProducts();
 
-  category: document.getElementById("category").value,
-
-  description:
-   document.getElementById("description").value.trim(),
-
-  imageUrl: document.getElementById("imageUrl").value.trim()
-
- };
-
- const saveBtn = document.getElementById("saveBtn");
-
- saveBtn.disabled = true;
- message.innerText = "Saving product...";
-
- try{
-
-  if(editingId){
-
-   await updateDoc(
-    doc(db,"products",editingId),
-    product
-   );
-
-   message.innerText = "Product updated successfully!";
-
-  }else{
-
-   await addDoc(
-    collection(db,"products"),
-    product
-   );
-
-   message.innerText = "Product added successfully!";
-
+  } catch(error) {
+    message.innerText = "Error: " + error.message;
   }
-
-  message.className = "success";
-
-  resetForm();
-  await loadProducts();
-
- }catch(error){
-
-  message.className = "";
-  message.innerText = "Error: " + error.message;
-
- }finally{
-
-  saveBtn.disabled = false;
-
- }
 
 });
 
-// EDIT PRODUCT
+/* EDIT PRODUCT */
 
-function editProduct(product){
+function editProduct(id,p) {
 
- editingId = product.id;
+  document.getElementById("productId").value = id;
+  document.getElementById("productName").value = p.name || "";
+  document.getElementById("productPrice").value = p.price ?? "";
+  document.getElementById("productCategory").value = p.category || "";
+  document.getElementById("productImage").value = p.imageUrl || "";
+  document.getElementById("productDescription").value = p.description || "";
 
- document.getElementById("name").value =
-  product.name || "";
+  document.getElementById("saveBtn").innerText = "UPDATE PRODUCT";
+  document.getElementById("cancelBtn").style.display = "inline-block";
 
- document.getElementById("price").value =
-  product.price || "";
-
- document.getElementById("category").value =
-  product.category || "";
-
- document.getElementById("description").value =
-  product.description || "";
-
- document.getElementById("imageUrl").value =
-  product.imageUrl || "";
-
- document.getElementById("formTitle").innerText =
-  "Edit Product";
-
- document.getElementById("saveBtn").innerText =
-  "UPDATE PRODUCT";
-
- document.getElementById("cancelBtn").style.display =
-  "inline-block";
-
- window.scrollTo({top:0,behavior:"smooth"});
-
+  message.innerText = "Editing product...";
 }
 
-// DELETE PRODUCT
+/* DELETE PRODUCT */
 
-async function removeProduct(id){
+async function removeProduct(id) {
 
- if(!confirm("Are you sure you want to delete this product?")){
-  return;
- }
+  if(!confirm("Are you sure you want to delete this product?")) {
+    return;
+  }
 
- try{
-
-  await deleteDoc(doc(db,"products",id));
-
-  alert("Product deleted successfully!");
-
-  await loadProducts();
-
- }catch(error){
-
-  alert("Delete failed: " + error.message);
-
- }
-
+  try {
+    await deleteDoc(doc(db,"products",id));
+    message.innerText = "Product deleted successfully!";
+    await loadProducts();
+  } catch(error) {
+    message.innerText = "Delete failed: " + error.message;
+  }
 }
 
-// RESET FORM
+/* RESET FORM */
 
-function resetForm(){
+function resetForm() {
 
- editingId = null;
+  document.getElementById("productForm").reset();
+  document.getElementById("productId").value = "";
 
- document.getElementById("productForm").reset();
-
- document.getElementById("formTitle").innerText =
-  "Add New Product";
-
- document.getElementById("saveBtn").innerText =
-  "ADD PRODUCT";
-
- document.getElementById("cancelBtn").style.display =
-  "none";
-
+  document.getElementById("saveBtn").innerText = "ADD PRODUCT";
+  document.getElementById("cancelBtn").style.display = "none";
 }
 
-// CANCEL EDIT
+/* CANCEL EDIT */
 
 document.getElementById("cancelBtn")
 .addEventListener("click",resetForm);
+
+/* LOGOUT */
+
+document.getElementById("logoutBtn")
+.addEventListener("click", async () => {
+  await signOut(auth);
+});
 
 </script>
 
