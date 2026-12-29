@@ -3,436 +3,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fashion World BD | Luxury Fashion Store</title>
-
+<title>Fashion World BD - Admin Dashboard</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:#171715;color:#eee9df;font-family:Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
-
-.topbar{background:#252522;color:#d6c9a9;text-align:center;padding:10px;font-size:11px;letter-spacing:1px}
-header{background:#171715;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid #393832}
-.logo{font-family:Georgia,serif;font-size:24px;letter-spacing:3px;color:#e8ddc6}
-.logo span{display:block;font:9px Arial;letter-spacing:4px;color:#b8a77e;margin-top:6px}
-.header-links{display:flex;gap:20px;font-size:12px;color:#c9c4b8}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:30px;padding:16px;background:#1d1d1a;border-bottom:1px solid #393832;font-size:12px;letter-spacing:1px}
-nav a:hover,.header-links a:hover{color:#d9c59b}
-
-.hero{min-height:480px;display:flex;align-items:center;padding:60px 9%;background:linear-gradient(90deg,rgba(15,15,14,.90),rgba(15,15,14,.25)),url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85") center 35%/cover no-repeat}
-.hero-content{max-width:520px}
-.eyebrow{color:#c9b68d;font-size:11px;letter-spacing:4px;margin-bottom:22px}
-.hero h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,68px);font-weight:normal;line-height:1.08;margin-bottom:20px}
-.hero p{color:#d0cabe;line-height:1.8;margin-bottom:28px;font-size:14px}
-.gold-btn{display:inline-block;background:#d8c9a6;color:#171715;padding:13px 25px;font-size:11px;letter-spacing:2px;border:none;font-weight:bold}
-.gold-btn:hover{background:#eee2c6}
-
-.features{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;border-bottom:1px solid #393832;border-top:1px solid #393832;padding:19px 10px;gap:10px}
-.features div{color:#d8c9a6;font-size:11px;letter-spacing:1px}
-.section{padding:65px 6%}
-.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
-.section-heading h2{font-family:Georgia,serif;font-weight:normal;font-size:27px}
-.section-heading a{color:#c9b68d;font-size:11px}
-
-.collections{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.collection-card{position:relative;height:360px;overflow:hidden;background:#292925}
-.collection-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.collection-card:hover img{transform:scale(1.06)}
-.collection-info{position:absolute;inset:auto 0 0;padding:25px 18px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
-.collection-info h3{font-family:Georgia,serif;font-size:24px;font-weight:normal;margin-bottom:10px}
-.collection-info a{color:#e2d1aa;font-size:11px}
-
-.editorial{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
-.editorial img{width:100%;height:300px;object-fit:cover}
-.editorial-text{background:#24241f;padding:35px;display:flex;flex-direction:column;justify-content:center}
-.editorial-text small{color:#c9b68d;letter-spacing:3px;margin-bottom:18px}
-.editorial-text h2{font-family:Georgia,serif;font-weight:normal;font-size:32px;margin-bottom:15px}
-.editorial-text p{color:#bbb5a9;line-height:1.8;font-size:13px}
-
-.search{max-width:550px;margin:0 auto 35px}
-.search input{width:100%;padding:15px 20px;border:1px solid #575347;background:#24241f;color:white;outline:none;font-size:14px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.card{background:#24241f;overflow:hidden;padding-bottom:18px;text-align:center;border:1px solid #393832}
-.card img{width:100%;height:260px;object-fit:cover;background:#333;display:block}
-.no-image{height:260px;display:flex;align-items:center;justify-content:center;color:#aaa;background:#333}
-.card h3{font-family:Georgia,serif;font-size:18px;font-weight:normal;margin:17px 10px 8px}
-.category{display:inline-block;color:#c9b68d;font-size:11px;margin:5px}
-.description{color:#aaa59b;font-size:12px;line-height:1.6;padding:8px 12px;min-height:45px}
-.price{color:#dfc99b;font-size:19px;margin:10px;font-weight:bold}
-.card .gold-btn{margin-top:8px}
-#status{text-align:center;color:#c9b68d;padding:15px;font-size:13px}
-
-.cart{background:#24241f;padding:45px 6%;text-align:center;border-top:1px solid #393832}
-.cart h2{font-family:Georgia,serif;font-weight:normal;font-size:28px;margin-bottom:20px}
-.cart-row{padding:13px;border-bottom:1px solid #49463c}
-.cart-row button{background:#d8c9a6;color:#171715;border:none;padding:6px 12px;margin-left:10px}
-#total{color:#dfc99b;margin-top:20px}
-
-.order{text-align:center;padding:55px 15px}
-.order h2{font-family:Georgia,serif;font-weight:normal;font-size:28px;margin-bottom:25px}
-#orderForm{max-width:500px;margin:auto}
-#orderForm input,#orderForm textarea{width:100%;padding:15px;margin:8px 0;background:#24241f;border:1px solid #575347;color:white;font-size:14px;outline:none;border-radius:3px}
-#orderForm textarea{height:110px;resize:vertical}
-#orderForm button{width:100%;padding:15px;margin-top:10px;background:#d8c9a6;color:#171715;border:none;font-weight:bold;letter-spacing:2px}
-#orderForm button:disabled{opacity:.6}
-#orderMessage{margin-top:18px;color:#d8c9a6;font-size:14px}
-
-footer{background:#10100f;border-top:1px solid #49463c;text-align:center;padding:30px 15px}
-footer h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:3px;margin-bottom:10px}
-footer p{color:#aaa59b;font-size:12px;margin-top:10px}
-
-@media(max-width:650px){
-header{padding:18px 12px;flex-direction:column}
-.logo{font-size:21px}
-.header-links{gap:15px}
-nav{gap:16px;font-size:10px}
-.hero{min-height:390px;padding:45px 22px;background-position:60% center}
-.hero h1{font-size:39px}
-.features{grid-template-columns:repeat(2,1fr);row-gap:18px}
-.section{padding:42px 15px}
-.section-heading h2{font-size:22px}
-.collections{grid-template-columns:1fr}
-.collection-card{height:300px}
-.editorial{grid-template-columns:1fr}
-.editorial img{height:250px}
-.editorial-text{padding:25px}
-.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card img,.no-image{height:165px}
-.card h3{font-size:15px}
-.description{font-size:11px}
-.price{font-size:16px}
-.card .gold-btn{padding:10px;font-size:10px}
-}
+*{box-sizing:border-box}
+body{margin:0;padding:15px;font-family:Arial,sans-serif;background:#f3f3f3;color:#222}
+header{background:#171717;color:white;padding:20px;text-align:center;border-radius:8px}
+.panel{background:white;padding:18px;margin:18px auto;max-width:1100px;border-radius:8px;box-shadow:0 2px 8px #ddd}
+input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:5px;font-size:15px}
+button{padding:11px 17px;border:0;border-radius:5px;background:#171717;color:white;cursor:pointer;margin:5px 3px 5px 0}
+button:disabled{opacity:.5;cursor:not-allowed}
+.delete{background:#c62828}.edit{background:#1769aa}.success{color:green!important}
+#dashboard{display:none}#loginBox{display:block}
+#loginMessage,#message,#orderMessage{overflow-wrap:anywhere;color:#c62828}
+table{width:100%;border-collapse:collapse;margin-top:12px;min-width:980px}
+th,td{border:1px solid #ddd;padding:9px;text-align:left;vertical-align:top}
+th{background:#eee}.table-wrap{overflow-x:auto}
+img{max-width:65px}.order-items{line-height:1.7;min-width:130px}
+.status-select{min-width:130px}.small-text{font-size:13px;color:#666}
 </style>
 </head>
-
 <body>
-
-<div class="topbar">PREMIUM FASHION · SECURE PAYMENT · 24/7 SUPPORT</div>
-
-<header>
-<div class="logo">FASHION WORLD BD<span>PREMIUM FASHION STORE</span></div>
-<div class="header-links">
-<a href="#collection">Collections</a>
-<a href="#cart">Cart 🛒</a>
-<a href="admin.html">Admin</a>
+<header><h1>FASHION WORLD BD</h1><p>Admin Dashboard</p></header>
+<div class="panel" id="loginBox">
+  <h2>Admin Login</h2>
+  <form id="loginForm">
+    <input type="email" id="email" placeholder="Admin Email" required>
+    <input type="password" id="password" placeholder="Admin Password" required>
+    <button type="submit" id="loginBtn">LOGIN</button>
+  </form>
+  <p id="loginMessage"></p>
 </div>
-</header>
-
-<nav>
-<a href="#">HOME</a>
-<a href="#men">MEN</a>
-<a href="#women">WOMEN</a>
-<a href="#kids">KIDS</a>
-<a href="#collection">COLLECTIONS</a>
-<a href="#cart">SHOPPING CART</a>
-</nav>
-
-<section class="hero">
-<div class="hero-content">
-<div class="eyebrow">NEW SEASON · NEW STYLE</div>
-<h1>Discover The New Era Of Luxury</h1>
-<p>Explore premium fashion and discover a style that makes every moment special.</p>
-<a href="#collection" class="gold-btn">SHOP NOW →</a>
+<div id="dashboard">
+  <div class="panel"><h2>Welcome Admin</h2><p id="adminEmail"></p><button id="logoutBtn">LOGOUT</button></div>
+  <div class="panel">
+    <h2>Customer Orders</h2><button id="refreshOrdersBtn">REFRESH ORDERS</button><p id="orderMessage"></p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Customer &amp; Delivery</th><th>Products</th><th>Qty</th><th>Subtotal</th><th>Delivery</th><th>Total</th><th>Payment</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="orderList"><tr><td colspan="10">Loading orders...</td></tr></tbody>
+    </table></div>
+  </div>
+  <div class="panel">
+    <h2>Add New Product</h2>
+    <form id="productForm">
+      <input type="hidden" id="productId">
+      <input type="text" id="productName" placeholder="Product Name" maxlength="120" required>
+      <input type="number" id="productPrice" placeholder="Product Price" min="0" step="1" required>
+      <select id="productCategory" required><option value="">Select Category</option><option>Men</option><option>Women</option><option>Kids</option><option>Shoes</option><option>Bags</option><option>Other</option></select>
+      <input type="url" id="productImage" placeholder="Product Image URL">
+      <textarea id="productDescription" placeholder="Product Description" maxlength="1000"></textarea>
+      <button type="submit" id="saveBtn">ADD PRODUCT</button><button type="button" id="cancelBtn" style="display:none">CANCEL EDIT</button>
+    </form><p id="message"></p>
+  </div>
+  <div class="panel">
+    <h2>All Products</h2>
+    <div class="table-wrap"><table><thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Category</th><th>Action</th></tr></thead><tbody id="productList"><tr><td colspan="5">Loading...</td></tr></tbody></table></div>
+  </div>
 </div>
-</section>
-
-<div class="features">
-<div>✦ PREMIUM QUALITY</div>
-<div>↻ EASY RETURN</div>
-<div>♢ SECURE PAYMENT</div>
-<div>✧ 24/7 SUPPORT</div>
-</div>
-
-<section class="section" id="collection">
-<div class="section-heading"><h2>Curated Collections</h2><a href="#products">VIEW ALL →</a></div>
-<div class="collections">
-<div class="collection-card" id="men">
-<img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=85" alt="Men Fashion">
-<div class="collection-info"><h3>Men's Fashion</h3><a href="#products">EXPLORE COLLECTION →</a></div>
-</div>
-<div class="collection-card" id="women">
-<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=85" alt="Women Fashion">
-<div class="collection-info"><h3>Women's Fashion</h3><a href="#products">EXPLORE COLLECTION →</a></div>
-</div>
-<div class="collection-card" id="kids">
-<img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=900&q=85" alt="Kids Fashion">
-<div class="collection-info"><h3>Kids' Fashion</h3><a href="#products">EXPLORE COLLECTION →</a></div>
-</div>
-</div>
-</section>
-
-<section class="section">
-<div class="editorial">
-<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85" alt="Fashion Editorial">
-<div class="editorial-text">
-<small>THE FASHION JOURNAL</small>
-<h2>Style Is A Way To Express Yourself</h2>
-<p>Discover timeless looks, modern collections and premium fashion for every occasion. Find your own style with Fashion World BD.</p>
-</div>
-</div>
-</section>
-
-<section class="section" id="products">
-<div class="section-heading"><h2>Our Latest Collection</h2><a href="#products">NEW ARRIVALS</a></div>
-<div class="search"><input type="text" id="search" placeholder="Search products..."></div>
-<p id="status">Loading products...</p>
-<div class="products" id="productList"></div>
-</section>
-
-<section class="cart" id="cart">
-<h2>Your Shopping Bag 🛒</h2>
-<div id="cartItems">Your cart is empty.</div>
-<h3 id="total">Total: ৳0</h3>
-</section>
-
-<section class="order" id="order">
-<h2>Place Your Order</h2>
-<form id="orderForm">
-<input type="text" id="customerName" placeholder="Your Full Name" maxlength="100" required>
-<input type="tel" id="customerPhone" placeholder="Mobile Number" maxlength="20" required>
-<textarea id="customerAddress" placeholder="Full Delivery Address" maxlength="500" required></textarea>
-<button type="submit">CONFIRM ORDER</button>
-</form>
-<p id="orderMessage" role="status"></p>
-</section>
-
-<footer>
-<h2>FASHION WORLD BD</h2>
-<p>YOUR STYLE · YOUR FASHION</p>
-<p>© 2026 Fashion World BD. All Rights Reserved.</p>
-</footer>
-
 <script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getFirestore,collection,getDocs,addDoc,updateDoc,deleteDoc,doc} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBl_39LNS85iem54QBhNgnyIWERSpqhVtw",authDomain:"fashion-world-bd-2941c.firebaseapp.com",projectId:"fashion-world-bd-2941c",storageBucket:"fashion-world-bd-2941c.firebasestorage.app",messagingSenderId:"487540204149",appId:"1:487540204149:web:7ab1f9917204ddec804e3c"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const ADMIN_UID="PQvB6FNKK7VWZfAU3Z8fo4iC8Fs2";
+const $=id=>document.getElementById(id);
+const loginBox=$("loginBox"),dashboard=$("dashboard"),loginMessage=$("loginMessage"),message=$("message"),orderMessage=$("orderMessage"),productList=$("productList"),orderList=$("orderList"),loginBtn=$("loginBtn"),saveBtn=$("saveBtn");
 
-import {
-getFirestore,
-collection,
-getDocs,
-addDoc,
-serverTimestamp
-} from
-"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-const firebaseConfig = {
-apiKey: "AIzaSyBl_39LNS85iem54QBhNgnyIWERSpqhVtw",
-authDomain: "fashion-world-bd-2941c.firebaseapp.com",
-projectId: "fashion-world-bd-2941c",
-storageBucket: "fashion-world-bd-2941c.firebasestorage.app",
-messagingSenderId: "487540204149",
-appId: "1:487540204149:web:7ab1f9917204ddec804e3c"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-let cart = [];
-let allProducts = [];
-
-const container = document.getElementById("productList");
-const status = document.getElementById("status");
-
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();loginMessage.classList.remove("success");loginMessage.textContent="Logging in...";loginBtn.disabled=true;
+  try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}
+  catch(error){loginMessage.textContent="Login failed: "+error.message;}
+  finally{loginBtn.disabled=false;}
+});
+onAuthStateChanged(auth,async user=>{
+  if(user&&user.uid===ADMIN_UID){
+    loginBox.style.display="none";dashboard.style.display="block";$("adminEmail").textContent="Admin: "+(user.email||"");loginMessage.textContent="";
+    await loadProducts();await loadOrders();
+  }else{
+    dashboard.style.display="none";loginBox.style.display="block";
+    if(user){loginMessage.textContent="You are not authorized as Admin.";await signOut(auth);}
+  }
+});
 async function loadProducts(){
-try{
-const snapshot = await getDocs(collection(db,"products"));
-allProducts = snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
-displayProducts(allProducts);
-status.textContent = allProducts.length
-? "Products loaded successfully!"
-: "No products found.";
-}catch(error){
-console.error(error);
-status.textContent = "Products could not load. Please check connection.";
+  productList.innerHTML='<tr><td colspan="5">Loading...</td></tr>';
+  try{
+    const snap=await getDocs(collection(db,"products"));productList.innerHTML="";
+    if(snap.empty){productList.innerHTML='<tr><td colspan="5">No products found.</td></tr>';return;}
+    snap.forEach(item=>{
+      const p=item.data(),row=document.createElement("tr"),imageCell=document.createElement("td");
+      if(p.imageUrl){const img=document.createElement("img");img.src=p.imageUrl;img.alt=p.name||"Product";img.onerror=()=>{img.style.display="none";};imageCell.appendChild(img);}
+      const name=document.createElement("td");name.textContent=p.name||"";
+      const price=document.createElement("td");price.textContent="৳"+(p.price??"");
+      const category=document.createElement("td");category.textContent=p.category||"";
+      const actions=document.createElement("td"),edit=document.createElement("button"),del=document.createElement("button");
+      edit.textContent="EDIT";edit.className="edit";edit.onclick=()=>editProduct(item.id,p);
+      del.textContent="DELETE";del.className="delete";del.onclick=()=>removeProduct(item.id);
+      actions.append(edit,del);row.append(imageCell,name,price,category,actions);productList.appendChild(row);
+    });
+  }catch(error){productList.innerHTML="";const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="Error: "+error.message;tr.appendChild(td);productList.appendChild(tr);}
 }
+async function loadOrders(){
+  orderList.innerHTML='<tr><td colspan="10">Loading orders...</td></tr>';orderMessage.classList.remove("success");orderMessage.textContent="";
+  try{
+    const snap=await getDocs(collection(db,"orders"));orderList.innerHTML="";
+    if(snap.empty){orderList.innerHTML='<tr><td colspan="10">No orders found.</td></tr>';return;}
+    const orders=snap.docs.map(d=>({id:d.id,data:d.data()}));
+    orders.sort((a,b)=>(b.data.createdAt?.toMillis?.()||0)-(a.data.createdAt?.toMillis?.()||0));
+    orders.forEach(({id,data})=>{
+      const row=document.createElement("tr");
+      const customer=document.createElement("td"),name=document.createElement("strong"),phone=document.createElement("p"),address=document.createElement("p"),area=document.createElement("p");
+      name.textContent=data.customerName||"No name";phone.textContent="Phone: "+(data.phone||"");address.textContent="Address: "+(data.address||"");area.textContent="Area: "+(data.deliveryAreaLabel||data.deliveryArea||"Not specified");customer.append(name,phone,address,area);
+      const products=document.createElement("td");products.className="order-items";
+      if(Array.isArray(data.items))data.items.forEach(p=>{const line=document.createElement("div");line.textContent=(p.name||"Product")+" × "+(p.quantity||1)+" (৳"+(p.price||0)+" each)";products.appendChild(line);});
+      else products.textContent=data.productName||"Product";
+      const qty=document.createElement("td");qty.textContent=data.quantity??0;
+      const subtotal=document.createElement("td");subtotal.textContent="৳"+(data.subtotal??data.price??0);
+      const delivery=document.createElement("td");delivery.textContent="৳"+(data.deliveryCharge??0);
+      const total=document.createElement("td");total.textContent="৳"+(data.total??0);
+      const payment=document.createElement("td");payment.textContent=(data.paymentMethod||"Not recorded")+(data.transactionId?"\nTrxID: "+data.transactionId:"")+"\n"+(data.paymentStatus||"");
+      const date=document.createElement("td");date.textContent=data.createdAt?.toDate?data.createdAt.toDate().toLocaleString():"Date unavailable";
+      const statusCell=document.createElement("td"),select=document.createElement("select");select.className="status-select";
+      const statuses=["Pending","Processing","Completed","Cancelled"];
+      statuses.forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;select.appendChild(o);});
+      select.value=statuses.includes(data.status)?data.status:"Pending";
+      const save=document.createElement("button");save.textContent="UPDATE";save.className="edit";
+      save.onclick=async()=>{save.disabled=true;try{await updateDoc(doc(db,"orders",id),{status:select.value});orderMessage.className="success";orderMessage.textContent="Order status updated.";}catch(e){orderMessage.className="";orderMessage.textContent="Update failed: "+e.message;}finally{save.disabled=false;}};
+      statusCell.append(select,save);
+      const action=document.createElement("td"),del=document.createElement("button");del.textContent="DELETE ORDER";del.className="delete";
+      del.onclick=async()=>{if(!confirm("Are you sure you want to delete this order?"))return;del.disabled=true;try{await deleteDoc(doc(db,"orders",id));orderMessage.className="success";orderMessage.textContent="Order deleted.";await loadOrders();}catch(e){orderMessage.className="";orderMessage.textContent="Delete failed: "+e.message;}finally{del.disabled=false;}};
+      action.appendChild(del);row.append(customer,products,qty,subtotal,delivery,total,payment,date,statusCell,action);orderList.appendChild(row);
+    });
+  }catch(error){orderList.innerHTML="";const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=10;td.textContent="Error loading orders: "+error.message;tr.appendChild(td);orderList.appendChild(tr);}
 }
-
-function displayProducts(products){
-container.innerHTML = "";
-if(!products.length){
-container.textContent = "No products found.";
-return;
-}
-
-products.forEach(product=>{
-const name = product.name || "Unnamed Product";
-const price = Number(product.price) || 0;
-const category = product.category || "General";
-const description = product.description || "No description available.";
-const image = product.imageUrl || product.imageURL || product.image_url || "";
-
-const card = document.createElement("div");
-card.className = "card";
-
-if(image){
-const img = document.createElement("img");
-img.src = image;
-img.alt = name;
-img.loading = "lazy";
-img.onerror = ()=>{
-const placeholder = document.createElement("div");
-placeholder.className = "no-image";
-placeholder.textContent = "Image not available";
-img.replaceWith(placeholder);
-};
-card.appendChild(img);
-}else{
-const placeholder = document.createElement("div");
-placeholder.className = "no-image";
-placeholder.textContent = "No Product Image";
-card.appendChild(placeholder);
-}
-
-const title = document.createElement("h3");
-title.textContent = name;
-
-const cat = document.createElement("span");
-cat.className = "category";
-cat.textContent = category;
-
-const desc = document.createElement("p");
-desc.className = "description";
-desc.textContent = description;
-
-const cost = document.createElement("p");
-cost.className = "price";
-cost.textContent = "৳" + price;
-
-const button = document.createElement("button");
-button.className = "gold-btn";
-button.textContent = "ADD TO CART";
-button.addEventListener("click",()=>addCart(product.id));
-
-card.append(title,cat,desc,cost,button);
-container.appendChild(card);
+$("refreshOrdersBtn").addEventListener("click",loadOrders);
+$("productForm").addEventListener("submit",async e=>{
+  e.preventDefault();const id=$("productId").value;
+  const product={name:$("productName").value.trim(),price:Number($("productPrice").value),category:$("productCategory").value,imageUrl:$("productImage").value.trim(),description:$("productDescription").value.trim()};
+  if(!product.name||!Number.isFinite(product.price)||product.price<0){message.textContent="Enter a valid product name and price.";return;}
+  saveBtn.disabled=true;message.classList.remove("success");message.textContent="Saving product...";
+  try{if(id)await updateDoc(doc(db,"products",id),product);else await addDoc(collection(db,"products"),product);message.textContent=id?"Product updated successfully!":"Product added successfully!";message.classList.add("success");resetForm();await loadProducts();}
+  catch(error){message.textContent="Error: "+error.message;}finally{saveBtn.disabled=false;}
 });
-}
-
-document.getElementById("search").addEventListener("input",function(){
-const value = this.value.toLowerCase().trim();
-const filtered = allProducts.filter(product=>
-(product.name || "").toLowerCase().includes(value) ||
-(product.category || "").toLowerCase().includes(value) ||
-(product.description || "").toLowerCase().includes(value)
-);
-displayProducts(filtered);
-});
-
-function addCart(id){
-const product = allProducts.find(item=>item.id===id);
-if(!product)return;
-cart.push(product);
-showCart();
-}
-
-function showCart(){
-const cartItems = document.getElementById("cartItems");
-const totalElement = document.getElementById("total");
-cartItems.innerHTML = "";
-let total = 0;
-
-if(!cart.length){
-cartItems.textContent = "Your cart is empty.";
-}else{
-cart.forEach((item,index)=>{
-const price = Number(item.price)||0;
-total += price;
-
-const row = document.createElement("div");
-row.className = "cart-row";
-
-const text = document.createElement("span");
-text.textContent = (item.name || "Product") + " - ৳" + price + " ";
-
-const remove = document.createElement("button");
-remove.textContent = "Remove";
-remove.onclick = ()=>{
-cart.splice(index,1);
-showCart();
-};
-
-row.append(text,remove);
-cartItems.appendChild(row);
-});
-}
-totalElement.textContent = "Total: ৳" + total;
-}
-
-/* CUSTOMER ORDER SUBMISSION */
-
-document.getElementById("orderForm").addEventListener("submit",async function(event){
-event.preventDefault();
-
-const message = document.getElementById("orderMessage");
-const button = this.querySelector('button[type="submit"]');
-
-if(cart.length===0){
-message.textContent = "Please add products to your cart first!";
-return;
-}
-
-const customerName = document.getElementById("customerName").value.trim();
-const phone = document.getElementById("customerPhone").value.trim();
-const address = document.getElementById("customerAddress").value.trim();
-
-if(!customerName || !phone || !address){
-message.textContent = "Please fill in all fields.";
-return;
-}
-
-if(!/^[0-9+\-\s]{8,20}$/.test(phone)){
-message.textContent = "Please enter a valid phone number.";
-return;
-}
-
-const items = cart.map(item=>({
-productId: item.id,
-name: item.name || "Product",
-price: Number(item.price)||0
-}));
-
-const total = items.reduce((sum,item)=>sum+item.price,0);
-
-const orderData = {
-customerName,
-phone,
-address,
-productName: items.map(item=>item.name).join(", "),
-price: total,
-quantity: items.length,
-total,
-items,
-status: "Pending",
-createdAt: serverTimestamp()
-};
-
-try{
-button.disabled = true;
-button.textContent = "SUBMITTING...";
-message.textContent = "Submitting your order...";
-
-const result = await addDoc(collection(db,"orders"),orderData);
-
-message.textContent = "Order successful! Your Order ID: " + result.id;
-
-this.reset();
-cart = [];
-showCart();
-
-}catch(error){
-console.error("Order Error:",error);
-message.textContent = "Order failed. Please try again. " + error.message;
-}finally{
-button.disabled = false;
-button.textContent = "CONFIRM ORDER";
-}
-});
-
-loadProducts();
-showCart();
+function editProduct(id,p){$("productId").value=id;$("productName").value=p.name||"";$("productPrice").value=p.price??"";$("productCategory").value=p.category||"";$("productImage").value=p.imageUrl||"";$("productDescription").value=p.description||"";saveBtn.textContent="UPDATE PRODUCT";$("cancelBtn").style.display="inline-block";message.textContent="Editing product...";$("productForm").scrollIntoView({behavior:"smooth"});}
+async function removeProduct(id){if(!confirm("Are you sure you want to delete this product?"))return;try{await deleteDoc(doc(db,"products",id));message.textContent="Product deleted successfully!";message.classList.add("success");await loadProducts();}catch(error){message.textContent="Delete failed: "+error.message;}}
+function resetForm(){$("productForm").reset();$("productId").value="";saveBtn.textContent="ADD PRODUCT";$("cancelBtn").style.display="none";}
+$("cancelBtn").addEventListener("click",resetForm);
+$("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth);}catch(error){alert("Logout failed: "+error.message);}});
 </script>
-
 </body>
 </html>
