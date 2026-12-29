@@ -3,56 +3,99 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171717">
-<title>Fashion World BD | Online Fashion Store</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Fashion World BD | Luxury Fashion</title>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f7f7;color:#222}
-header{background:#111;color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:bold;color:#d7b56d;text-decoration:none}
-nav{display:flex;gap:14px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-.hero{padding:65px 6%;text-align:center;background:linear-gradient(120deg,#171717,#514027);color:white}
-.hero h1{font-size:36px;margin:0 0 12px}
-.hero p{color:#eee}
-.primary{display:inline-block;background:#c9a45c;color:#111;padding:11px 18px;border:0;border-radius:5px;text-decoration:none;font-weight:bold;cursor:pointer}
-.primary:disabled{opacity:.5;cursor:not-allowed}
-.container{max-width:1150px;margin:25px auto;padding:0 15px}
-.section-title{text-align:center;margin:30px 0 20px}
+body{font-family:Arial,sans-serif;background:#0b0b0b;color:#f5f1e8}
+:root{--gold:#d4af65;--black:#0b0b0b;--panel:#151515;--muted:#aaa}
+
+header{
+ position:sticky;top:0;z-index:100;
+ background:#080808;border-bottom:1px solid #40331c;
+ padding:16px 5%;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap
+}
+.logo{color:var(--gold);font-size:21px;font-weight:bold;text-decoration:none;letter-spacing:1px}
+nav{display:flex;gap:19px;flex-wrap:wrap}
+nav a{color:#eee;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--gold)}
+.cart-link{border:1px solid var(--gold);padding:9px 13px;border-radius:4px}
+
+.hero{
+ min-height:440px;padding:85px 7%;
+ display:flex;align-items:center;
+ background:linear-gradient(90deg,#080808 5%,#080808d9 48%,#08080833),
+ url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600") center/cover
+}
+.hero-content{max-width:560px}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;margin-bottom:18px}
+.hero h1{font-size:clamp(36px,6vw,65px);line-height:1.12;margin-bottom:18px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#ddd;line-height:1.8;margin-bottom:25px}
+.btn{
+ display:inline-block;background:var(--gold);color:#111;
+ padding:13px 23px;border:0;border-radius:3px;
+ font-weight:bold;text-decoration:none;cursor:pointer
+}
+.btn:hover{background:#f0d28d}
+.container{max-width:1200px;margin:auto;padding:30px 18px}
+.section-head{text-align:center;margin:45px 0 25px}
+.section-head small{color:var(--gold);letter-spacing:3px}
+.section-head h2{font-size:30px;margin-top:10px}
 .categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.categories button{border:1px solid #b89550;background:white;padding:9px 14px;border-radius:20px;cursor:pointer}
-.categories button.active{background:#171717;color:white}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:white;border-radius:9px;overflow:hidden;box-shadow:0 2px 10px #00000012}
-.card img{width:100%;height:220px;object-fit:cover;background:#eee}
-.card-body{padding:13px}
-.card h3{margin:0 0 8px;font-size:17px}
-.price{font-weight:bold;color:#9a742e;margin:8px 0}
+.categories button{
+ padding:10px 19px;border:1px solid #6e562c;
+ background:#151515;color:white;border-radius:3px;cursor:pointer
+}
+.categories button.active,.categories button:hover{background:var(--gold);color:#111}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid #28231a;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.card img{width:100%;height:245px;object-fit:cover;background:#222}
+.card-body{padding:17px}
+.card h3{font-size:17px;margin-bottom:9px}
+.card p{color:#bbb;font-size:13px;line-height:1.6}
+.price{color:var(--gold)!important;font-size:19px!important;font-weight:bold;margin:12px 0}
 .card button{width:100%}
-.empty{background:white;padding:22px;text-align:center;border-radius:8px;color:#666}
-.cart-box,.info-box{background:white;padding:18px;border-radius:9px;box-shadow:0 2px 10px #0000000d;margin-bottom:20px}
-.cart-row{display:flex;align-items:center;gap:12px;border-bottom:1px solid #eee;padding:12px 0;flex-wrap:wrap}
-.cart-row img{width:65px;height:65px;object-fit:cover;border-radius:5px}
+.empty{background:#171717;padding:25px;text-align:center;color:#bbb;border:1px solid #302919}
+.panel{background:#151515;border:1px solid #302919;padding:20px;margin-bottom:22px}
+.cart-row{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid #302919;flex-wrap:wrap}
+.cart-row img{width:70px;height:70px;object-fit:cover}
 .cart-name{flex:1;min-width:120px}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:30px;height:30px;border:0;background:#222;color:white;border-radius:4px}
-.remove{border:0;background:#b3261e;color:white;padding:7px 10px;border-radius:4px;cursor:pointer}
-form label{display:block;font-weight:bold;margin-top:12px}
-input,textarea,select{width:100%;padding:11px;margin-top:6px;border:1px solid #ccc;border-radius:5px;font:inherit}
-textarea{min-height:75px}
-.total-line{display:flex;justify-content:space-between;margin:8px 0}
-.notice{padding:10px;background:#fff5d9;border-radius:5px;font-size:13px;color:#684d13}
-#status{margin-top:12px;overflow-wrap:anywhere}
-footer{background:#111;color:#eee;padding:28px 5%;margin-top:35px;text-align:center}
-footer a{color:#d7b56d;margin:0 8px}
+.cart-name div{color:#aaa;margin-top:7px;font-size:13px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{background:var(--gold);border:0;width:29px;height:29px;cursor:pointer}
+.remove{background:#9c3028;color:white;border:0;padding:8px;cursor:pointer}
+.total-line{display:flex;justify-content:space-between;margin:13px 0}
+.gold{color:var(--gold)}
+form label{display:block;margin-top:14px;font-size:14px}
+input,textarea,select{
+ width:100%;padding:13px;margin-top:7px;
+ background:#0d0d0d;color:white;border:1px solid #51452f;
+ border-radius:3px;font:inherit
+}
+textarea{min-height:85px}
+input:focus,textarea:focus,select:focus{outline:1px solid var(--gold)}
+select option{background:#111}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.info-card{background:#151515;border:1px solid #302919;padding:23px}
+.info-card h3{color:var(--gold);margin-bottom:12px}
+.info-card p{color:#bbb;line-height:1.7;font-size:14px}
+footer{background:#050505;border-top:1px solid #40331c;text-align:center;padding:35px 15px;margin-top:40px}
+footer .logo{display:block;margin-bottom:15px}
+footer p{color:#999;font-size:13px;margin:12px 0}
+footer a{color:var(--gold);text-decoration:none;margin:0 7px;font-size:13px}
+#status{margin-top:15px;line-height:1.6;overflow-wrap:anywhere}
 @media(max-width:600px){
- .hero h1{font-size:27px}
  header{justify-content:center}
- nav{justify-content:center}
- .cart-row{align-items:flex-start}
+ nav{justify-content:center;gap:12px}
+ .hero{min-height:380px;padding:65px 22px}
+ .hero h1{font-size:38px}
+ .card img{height:210px}
 }
 </style>
 </head>
@@ -62,24 +105,32 @@ footer a{color:#d7b56d;margin:0 8px}
 <header>
 <a class="logo" href="#home">FASHION WORLD BD</a>
 <nav>
-<a href="#home">Home</a>
-<a href="#products">Products</a>
-<a href="#about">About Us</a>
-<a href="#contact">Contact</a>
-<a href="#cart">Cart (<span id="cartCount">0</span>)</a>
+<a href="#home">HOME</a>
+<a href="#products">SHOP</a>
+<a href="#about">ABOUT</a>
+<a href="#contact">CONTACT</a>
+<a class="cart-link" href="#cart">CART (<span id="cartCount">0</span>)</a>
 </nav>
 </header>
 
 <section class="hero" id="home">
-<h1>Discover Your Style</h1>
-<p>Trendy fashion, quality products and convenient shopping.</p>
-<a class="primary" href="#products">SHOP NOW</a>
+<div class="hero-content">
+<div class="eyebrow">ELEGANCE • STYLE • LUXURY</div>
+<h1>Style That <span>Defines</span> You.</h1>
+<p>Discover premium fashion collections.
+Upgrade your everyday style with Fashion World BD.</p>
+<a class="btn" href="#products">EXPLORE COLLECTION</a>
+</div>
 </section>
 
 <main class="container">
 
 <section id="products">
-<h2 class="section-title">Our Products</h2>
+<div class="section-head">
+<small>OUR COLLECTION</small>
+<h2>Discover Our Products</h2>
+</div>
+
 <div class="categories" id="categories">
 <button class="active" data-category="All">All</button>
 <button data-category="Men">Men</button>
@@ -88,66 +139,62 @@ footer a{color:#d7b56d;margin:0 8px}
 <button data-category="Shoes">Shoes</button>
 <button data-category="Bags">Bags</button>
 </div>
-<div id="productGrid" class="products" style="margin-top:20px">
+
+<div id="productGrid" class="products" style="margin-top:25px">
 <div class="empty">Loading products...</div>
 </div>
 </section>
 
 <section id="cart">
-<h2 class="section-title">Your Shopping Cart</h2>
-<div class="cart-box">
-<div id="cartItems"><p class="empty">Your cart is empty.</p></div>
+<div class="section-head">
+<small>YOUR SELECTION</small>
+<h2>Shopping Cart</h2>
+</div>
+
+<div class="panel">
+<div id="cartItems"><div class="empty">Your cart is empty.</div></div>
 
 <div id="checkoutArea" style="display:none">
-<hr>
+<hr style="border-color:#40331c;margin:20px 0">
 <div class="total-line">
-<span>Subtotal</span>
-<strong id="subtotal">৳0</strong>
+<span>Subtotal</span><strong id="subtotal">৳0</strong>
 </div>
 
 <form id="checkoutForm">
-<h3>Delivery Information</h3>
+<h3 class="gold" style="margin-top:22px">Delivery Information</h3>
 
 <label for="customerName">আপনার নাম</label>
 <input id="customerName" maxlength="100" required>
 
 <label for="phone">মোবাইল নম্বর</label>
-<input id="phone" type="tel" maxlength="20"
-placeholder="01XXXXXXXXX" required>
+<input id="phone" type="tel" maxlength="20" placeholder="01XXXXXXXXX" required>
 
 <label for="address">সম্পূর্ণ ঠিকানা</label>
 <textarea id="address" maxlength="500" required></textarea>
 
 <label for="deliveryArea">ডেলিভারি এলাকা</label>
-<select id="deliveryArea" required>
+<select id="deliveryArea">
 <option value="inside_dhaka">ঢাকার ভিতরে — ৳৮০</option>
 <option value="outside_dhaka">ঢাকার বাইরে — ৳১৫০</option>
 </select>
 
 <label for="paymentMethod">পেমেন্ট পদ্ধতি</label>
-<select id="paymentMethod" required>
+<select id="paymentMethod">
 <option value="Cash on Delivery">Cash on Delivery</option>
 </select>
-
-<div class="notice" style="margin-top:12px">
-পণ্য হাতে পাওয়ার পর ডেলিভারি কর্মীকে টাকা পরিশোধ করবেন।
-</div>
-
-<hr>
 
 <div class="total-line">
 <span>Delivery Charge</span>
 <strong id="deliveryCharge">৳80</strong>
 </div>
 
-<div class="total-line">
-<strong>Total</strong>
-<strong id="grandTotal">৳80</strong>
+<div class="total-line" style="font-size:20px">
+<strong class="gold">Grand Total</strong>
+<strong class="gold" id="grandTotal">৳80</strong>
 </div>
 
-<button class="primary" id="placeOrder" type="submit"
-style="width:100%;margin-top:12px">
-PLACE ORDER
+<button class="btn" id="placeOrder" type="submit" style="width:100%;margin-top:15px">
+CONFIRM ORDER
 </button>
 
 <p id="status" aria-live="polite"></p>
@@ -156,32 +203,54 @@ PLACE ORDER
 </div>
 </section>
 
-<section id="about" class="info-box">
-<h2>About Us</h2>
-<p>Fashion World BD is an online fashion store.
-We aim to make everyday fashion shopping simple and convenient.</p>
+<section id="about">
+<div class="section-head">
+<small>WHO WE ARE</small>
+<h2>About Fashion World BD</h2>
+</div>
+<div class="info-grid">
+<div class="info-card">
+<h3>Premium Style</h3>
+<p>Discover stylish fashion collections for your everyday life.</p>
+</div>
+<div class="info-card">
+<h3>Quality Products</h3>
+<p>Our goal is to make fashion shopping simple and convenient.</p>
+</div>
+<div class="info-card">
+<h3>Easy Shopping</h3>
+<p>Choose your favourite products and order from home.</p>
+</div>
+</div>
 </section>
 
-<section id="contact" class="info-box">
+<section id="contact">
+<div class="section-head">
+<small>GET IN TOUCH</small>
 <h2>Contact Us</h2>
+</div>
+<div class="info-card">
+<p>Fashion World BD</p>
 <p>যোগাযোগের ফোন নম্বর ও ইমেইল এখানে যুক্ত করুন।</p>
+</div>
 </section>
 
-<section id="privacy" class="info-box">
-<h2>Privacy Policy</h2>
-<p>অর্ডার সম্পন্ন করার জন্য দেওয়া নাম, ফোন নম্বর ও ঠিকানা
-অর্ডার ব্যবস্থাপনায় ব্যবহার করা হবে।</p>
+<section id="privacy" class="info-card" style="margin-top:20px">
+<h3>Privacy Policy</h3>
+<p>অর্ডার সম্পন্ন করার জন্য দেওয়া গ্রাহকের তথ্য অর্ডার পরিচালনায় ব্যবহার করা হবে।</p>
 </section>
 
-<section id="returns" class="info-box">
-<h2>Return &amp; Refund Policy</h2>
-<p>পণ্য ফেরত বা পরিবর্তনের শর্ত অর্ডারের আগে গ্রাহককে জানিয়ে দিন।</p>
+<section id="returns" class="info-card" style="margin-top:20px">
+<h3>Return & Refund Policy</h3>
+<p>পণ্য ফেরত ও পরিবর্তনের শর্ত অর্ডারের আগে গ্রাহককে জানানো হবে।</p>
 </section>
 
 </main>
 
 <footer>
-<p>© <span id="year"></span> Fashion World BD. All rights reserved.</p>
+<a class="logo" href="#home">FASHION WORLD BD</a>
+<p>Elegance in Every Detail.</p>
+<p>© <span id="year"></span> Fashion World BD. All Rights Reserved.</p>
 <a href="#about">About</a>
 <a href="#contact">Contact</a>
 <a href="#privacy">Privacy</a>
@@ -189,390 +258,312 @@ We aim to make everyday fashion shopping simple and convenient.</p>
 </footer>
 
 <script type="module">
-
-import { initializeApp } from
+import {initializeApp} from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
-getFirestore,
-collection,
-getDocs,
-addDoc,
-serverTimestamp,
-doc,
-getDoc
+getFirestore,collection,getDocs,addDoc,serverTimestamp,doc,getDoc
 } from
 "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const firebaseConfig = {
-apiKey: "AIzaSyBl_39LNS85iem54QBhNgnyIWERSpqhVtw",
-authDomain: "fashion-world-bd-2941c.firebaseapp.com",
-projectId: "fashion-world-bd-2941c",
-storageBucket: "fashion-world-bd-2941c.firebasestorage.app",
-messagingSenderId: "487540204149",
-appId: "1:487540204149:web:7ab1f9917204ddec804e3c"
+const firebaseConfig={
+apiKey:"AIzaSyBl_39LNS85iem54QBhNgnyIWERSpqhVtw",
+authDomain:"fashion-world-bd-2941c.firebaseapp.com",
+projectId:"fashion-world-bd-2941c",
+storageBucket:"fashion-world-bd-2941c.firebasestorage.app",
+messagingSenderId:"487540204149",
+appId:"1:487540204149:web:7ab1f9917204ddec804e3c"
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const el=id=>document.getElementById(id);
+const money=n=>"৳"+Number(n||0).toLocaleString("en-BD");
 
-const el = id => document.getElementById(id);
-const money = n => "৳" + Number(n || 0).toLocaleString("en-BD");
+let products=[];
+let cart=[];
+let activeCategory="All";
 
-let products = [];
-let cart = [];
-let activeCategory = "All";
+try{
+const saved=JSON.parse(localStorage.getItem("fwb_cart")||"[]");
+if(Array.isArray(saved))cart=saved.filter(x=>
+x&&typeof x.id==="string"&&Number(x.quantity)>0);
+}catch{cart=[];}
 
-try {
-const saved = JSON.parse(localStorage.getItem("fwb_cart") || "[]");
-if (Array.isArray(saved)) cart = saved.filter(x =>
-x && typeof x.id === "string" &&
-Number.isFinite(Number(x.quantity)) &&
-Number(x.quantity) > 0
-);
-} catch {
-cart = [];
+function saveCart(){
+localStorage.setItem("fwb_cart",JSON.stringify(cart));
 }
 
-function saveCart() {
-localStorage.setItem("fwb_cart", JSON.stringify(cart));
+function validImage(url){
+try{
+const u=new URL(url);
+return u.protocol==="https:"||u.protocol==="http:";
+}catch{return false;}
 }
 
-function validImage(url) {
-try {
-const u = new URL(url);
-return u.protocol === "https:" || u.protocol === "http:";
-} catch {
-return false;
-}
-}
+function renderProducts(){
+const grid=el("productGrid");
+grid.innerHTML="";
 
-function renderProducts() {
-const grid = el("productGrid");
-grid.innerHTML = "";
+const filtered=activeCategory==="All"?products:
+products.filter(p=>String(p.category||"").toLowerCase()===activeCategory.toLowerCase());
 
-const filtered = activeCategory === "All"
-? products
-: products.filter(p =>
-String(p.category || "").toLowerCase() ===
-activeCategory.toLowerCase()
-);
-
-if (!filtered.length) {
-grid.innerHTML =
-'<div class="empty">এই বিভাগে এখনো কোনো পণ্য নেই।</div>';
+if(!filtered.length){
+grid.innerHTML='<div class="empty">এই বিভাগে এখনো কোনো পণ্য নেই।</div>';
 return;
 }
 
-filtered.forEach(p => {
-const card = document.createElement("article");
-card.className = "card";
+filtered.forEach(p=>{
+const card=document.createElement("article");
+card.className="card";
 
-const img = document.createElement("img");
-img.src = validImage(p.imageUrl)
-? p.imageUrl
-: "https://placehold.co/600x600?text=Fashion+World+BD";
-img.alt = p.name || "Product";
-img.loading = "lazy";
-img.onerror = () => {
-img.src = "https://placehold.co/600x600?text=No+Image";
-};
+const img=document.createElement("img");
+img.src=validImage(p.imageUrl)?p.imageUrl:
+"https://placehold.co/600x600?text=Fashion+World+BD";
+img.alt=p.name||"Product";
+img.loading="lazy";
+img.onerror=()=>{img.src="https://placehold.co/600x600?text=No+Image";};
 
-const body = document.createElement("div");
-body.className = "card-body";
+const body=document.createElement("div");
+body.className="card-body";
 
-const name = document.createElement("h3");
-name.textContent = p.name || "Unnamed Product";
+const name=document.createElement("h3");
+name.textContent=p.name||"Product";
 
-const desc = document.createElement("p");
-desc.textContent = p.description || "";
+const desc=document.createElement("p");
+desc.textContent=p.description||"";
 
-const price = document.createElement("p");
-price.className = "price";
-price.textContent = money(p.price);
+const price=document.createElement("p");
+price.className="price";
+price.textContent=money(p.price);
 
-const btn = document.createElement("button");
-btn.className = "primary";
-btn.textContent = "ADD TO CART";
-btn.addEventListener("click", () => addToCart(p));
+const btn=document.createElement("button");
+btn.className="btn";
+btn.textContent="ADD TO CART";
+btn.addEventListener("click",()=>addToCart(p));
 
-body.append(name, desc, price, btn);
-card.append(img, body);
+body.append(name,desc,price,btn);
+card.append(img,body);
 grid.appendChild(card);
 });
 }
 
-function addToCart(p) {
-const price = Number(p.price);
-if (!p.id || !Number.isFinite(price) || price < 0) {
-alert("এই পণ্যটি এখন যোগ করা যাচ্ছে না।");
+function addToCart(p){
+const price=Number(p.price);
+if(!p.id||!Number.isFinite(price)||price<0){
+alert("এই পণ্যটি যোগ করা যাচ্ছে না।");
 return;
 }
-
-const found = cart.find(x => x.id === p.id);
-
-if (found) {
-found.quantity = Math.min(50, found.quantity + 1);
-} else {
-cart.push({
-id: p.id,
-name: p.name || "Product",
-price,
-imageUrl: p.imageUrl || "",
-quantity: 1
+const found=cart.find(x=>x.id===p.id);
+if(found)found.quantity=Math.min(50,found.quantity+1);
+else cart.push({
+id:p.id,name:p.name||"Product",price,
+imageUrl:p.imageUrl||"",quantity:1
 });
-}
-
 renderCart();
 }
 
-function renderCart() {
-const wrap = el("cartItems");
-wrap.innerHTML = "";
+function renderCart(){
+const wrap=el("cartItems");
+wrap.innerHTML="";
 
-if (!cart.length) {
-wrap.innerHTML = '<p class="empty">Your cart is empty.</p>';
-el("checkoutArea").style.display = "none";
-el("cartCount").textContent = "0";
+if(!cart.length){
+wrap.innerHTML='<div class="empty">Your cart is empty.</div>';
+el("checkoutArea").style.display="none";
+el("cartCount").textContent="0";
 saveCart();
 return;
 }
 
-el("checkoutArea").style.display = "block";
+el("checkoutArea").style.display="block";
 
-cart.forEach(item => {
-const row = document.createElement("div");
-row.className = "cart-row";
+cart.forEach(item=>{
+const row=document.createElement("div");
+row.className="cart-row";
 
-const img = document.createElement("img");
-img.src = validImage(item.imageUrl)
-? item.imageUrl
-: "https://placehold.co/100x100?text=Item";
-img.alt = item.name;
+const img=document.createElement("img");
+img.src=validImage(item.imageUrl)?item.imageUrl:
+"https://placehold.co/100x100?text=Item";
+img.alt=item.name;
 
-const name = document.createElement("div");
-name.className = "cart-name";
+const name=document.createElement("div");
+name.className="cart-name";
+const title=document.createElement("strong");
+title.textContent=item.name;
+const price=document.createElement("div");
+price.textContent=money(item.price)+" each";
+name.append(title,price);
 
-const title = document.createElement("strong");
-title.textContent = item.name;
+const qty=document.createElement("div");
+qty.className="qty";
 
-const price = document.createElement("div");
-price.textContent = money(item.price) + " each";
+const minus=document.createElement("button");
+minus.type="button";minus.textContent="−";
+const count=document.createElement("span");
+count.textContent=item.quantity;
+const plus=document.createElement("button");
+plus.type="button";plus.textContent="+";
 
-name.append(title, price);
-
-const qty = document.createElement("div");
-qty.className = "qty";
-
-const minus = document.createElement("button");
-minus.type = "button";
-minus.textContent = "−";
-minus.setAttribute("aria-label", "Decrease quantity");
-
-const count = document.createElement("span");
-count.textContent = item.quantity;
-
-const plus = document.createElement("button");
-plus.type = "button";
-plus.textContent = "+";
-plus.setAttribute("aria-label", "Increase quantity");
-
-minus.addEventListener("click", () => {
+minus.onclick=()=>{
 item.quantity--;
-if (item.quantity <= 0) {
-cart = cart.filter(x => x.id !== item.id);
-}
+if(item.quantity<=0)cart=cart.filter(x=>x.id!==item.id);
 renderCart();
-});
-
-plus.addEventListener("click", () => {
-if (item.quantity < 50) item.quantity++;
+};
+plus.onclick=()=>{
+if(item.quantity<50)item.quantity++;
 renderCart();
-});
+};
 
-qty.append(minus, count, plus);
+qty.append(minus,count,plus);
 
-const lineTotal = document.createElement("strong");
-lineTotal.textContent = money(item.price * item.quantity);
+const line=document.createElement("strong");
+line.textContent=money(item.price*item.quantity);
 
-const remove = document.createElement("button");
-remove.type = "button";
-remove.className = "remove";
-remove.textContent = "Remove";
-remove.addEventListener("click", () => {
-cart = cart.filter(x => x.id !== item.id);
+const remove=document.createElement("button");
+remove.type="button";
+remove.className="remove";
+remove.textContent="Remove";
+remove.onclick=()=>{
+cart=cart.filter(x=>x.id!==item.id);
 renderCart();
-});
+};
 
-row.append(img, name, qty, lineTotal, remove);
+row.append(img,name,qty,line,remove);
 wrap.appendChild(row);
 });
 
-el("cartCount").textContent =
-String(cart.reduce((s, x) => s + x.quantity, 0));
-
+el("cartCount").textContent=String(
+cart.reduce((s,x)=>s+x.quantity,0)
+);
 updateTotals();
 saveCart();
 }
 
-function getSubtotal() {
-return cart.reduce((s, x) =>
-s + Number(x.price) * Number(x.quantity), 0);
+function getSubtotal(){
+return cart.reduce((s,x)=>s+x.price*x.quantity,0);
 }
 
-function getDelivery() {
-return el("deliveryArea").value === "inside_dhaka" ? 80 : 150;
+function getDelivery(){
+return el("deliveryArea").value==="inside_dhaka"?80:150;
 }
 
-function updateTotals() {
-const subtotal = getSubtotal();
-const delivery = getDelivery();
-
-el("subtotal").textContent = money(subtotal);
-el("deliveryCharge").textContent = money(delivery);
-el("grandTotal").textContent = money(subtotal + delivery);
+function updateTotals(){
+const subtotal=getSubtotal();
+const delivery=getDelivery();
+el("subtotal").textContent=money(subtotal);
+el("deliveryCharge").textContent=money(delivery);
+el("grandTotal").textContent=money(subtotal+delivery);
 }
 
-el("categories").addEventListener("click", e => {
-const btn = e.target.closest("button[data-category]");
-if (!btn) return;
-
-activeCategory = btn.dataset.category;
-
-el("categories").querySelectorAll("button").forEach(b => {
-b.classList.toggle("active", b === btn);
-});
-
+el("categories").addEventListener("click",e=>{
+const btn=e.target.closest("button[data-category]");
+if(!btn)return;
+activeCategory=btn.dataset.category;
+el("categories").querySelectorAll("button").forEach(b=>
+b.classList.toggle("active",b===btn));
 renderProducts();
 });
 
-el("deliveryArea").addEventListener("change", updateTotals);
+el("deliveryArea").addEventListener("change",updateTotals);
 
-el("checkoutForm").addEventListener("submit", async e => {
+el("checkoutForm").addEventListener("submit",async e=>{
 e.preventDefault();
 
-const status = el("status");
-const button = el("placeOrder");
+const status=el("status");
+const button=el("placeOrder");
 
-if (!cart.length) {
-status.textContent = "আপনার কার্ট খালি।";
+if(!cart.length){
+status.textContent="আপনার কার্ট খালি।";
 return;
 }
 
-const customerName = el("customerName").value.trim();
-const phone = el("phone").value.trim();
-const address = el("address").value.trim();
+const customerName=el("customerName").value.trim();
+const phone=el("phone").value.trim();
+const address=el("address").value.trim();
 
-if (customerName.length < 2 || address.length < 5) {
-status.textContent = "সঠিক নাম ও সম্পূর্ণ ঠিকানা লিখুন।";
+if(customerName.length<2||address.length<5){
+status.textContent="সঠিক নাম ও ঠিকানা লিখুন।";
 return;
 }
 
-if (!/^(?:\+?88)?01[3-9]\d{8}$/.test(phone)) {
-status.textContent = "সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন।";
+if(!/^(?:\+?88)?01[3-9]\d{8}$/.test(phone)){
+status.textContent="সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন।";
 return;
 }
 
-button.disabled = true;
-status.textContent = "অর্ডার পাঠানো হচ্ছে...";
+button.disabled=true;
+status.textContent="অর্ডার পাঠানো হচ্ছে...";
 
-try {
+try{
+const items=[];
 
-// Refresh product details from Firestore before order submission.
-const verifiedItems = [];
+for(const item of cart){
+const snap=await getDoc(doc(db,"products",item.id));
+if(!snap.exists())throw new Error("একটি পণ্য পাওয়া যাচ্ছে না।");
 
-for (const item of cart) {
-const snap = await getDoc(doc(db, "products", item.id));
-
-if (!snap.exists()) {
-throw new Error("একটি পণ্য আর পাওয়া যাচ্ছে না।");
-}
-
-const product = snap.data();
-const price = Number(product.price);
-
-if (!Number.isFinite(price) || price < 0) {
+const p=snap.data();
+const price=Number(p.price);
+if(!Number.isFinite(price)||price<0)
 throw new Error("পণ্যের দাম সঠিক নয়।");
-}
 
-verifiedItems.push({
-productId: item.id,
-name: String(product.name || "Product"),
+items.push({
+productId:item.id,
+name:String(p.name||"Product"),
 price,
-quantity: Math.min(50, Math.max(1, Number(item.quantity)))
+quantity:Math.min(50,Math.max(1,Number(item.quantity)))
 });
 }
 
-const subtotal = verifiedItems.reduce(
-(s, x) => s + x.price * x.quantity, 0
-);
+const subtotal=items.reduce((s,x)=>s+x.price*x.quantity,0);
+const deliveryCharge=getDelivery();
 
-const deliveryCharge = getDelivery();
-const total = subtotal + deliveryCharge;
-
-const order = {
-customerName,
-phone,
-address,
-deliveryArea: el("deliveryArea").value,
-deliveryAreaLabel:
-el("deliveryArea").value === "inside_dhaka"
-? "ঢাকার ভিতরে" : "ঢাকার বাইরে",
-paymentMethod: "Cash on Delivery",
-paymentStatus: "Unpaid - Cash on Delivery",
-subtotal,
-deliveryCharge,
-total,
-items: verifiedItems,
-quantity: verifiedItems.reduce((s, x) => s + x.quantity, 0),
-status: "Pending",
-createdAt: serverTimestamp()
+const order={
+customerName,phone,address,
+deliveryArea:el("deliveryArea").value,
+deliveryAreaLabel:el("deliveryArea").value==="inside_dhaka"?
+"ঢাকার ভিতরে":"ঢাকার বাইরে",
+paymentMethod:"Cash on Delivery",
+paymentStatus:"Unpaid - Cash on Delivery",
+subtotal,deliveryCharge,total:subtotal+deliveryCharge,
+items,
+quantity:items.reduce((s,x)=>s+x.quantity,0),
+status:"Pending",
+createdAt:serverTimestamp()
 };
 
-const result = await addDoc(collection(db, "orders"), order);
+const result=await addDoc(collection(db,"orders"),order);
 
-status.textContent =
-"ধন্যবাদ! আপনার অর্ডার গ্রহণ করা হয়েছে। অর্ডার নম্বর: " +
-result.id;
-
-cart = [];
+status.textContent="অর্ডার গ্রহণ করা হয়েছে! অর্ডার নম্বর: "+result.id;
+cart=[];
 saveCart();
 renderCart();
 el("checkoutForm").reset();
 updateTotals();
 
-} catch (error) {
+}catch(error){
 console.error(error);
-status.textContent =
-"অর্ডার পাঠানো যায়নি। Firebase Firestore Rules এবং ইন্টারনেট সংযোগ পরীক্ষা করুন।";
-} finally {
-button.disabled = false;
+status.textContent="অর্ডার পাঠানো যায়নি। Firebase সংযোগ ও Firestore Rules পরীক্ষা করুন।";
+}finally{
+button.disabled=false;
 }
 });
 
-async function loadProducts() {
-try {
-const snap = await getDocs(collection(db, "products"));
-
-products = snap.docs.map(d => ({
-id: d.id,
-...d.data()
-}));
-
+async function loadProducts(){
+try{
+const snap=await getDocs(collection(db,"products"));
+products=snap.docs.map(d=>({id:d.id,...d.data()}));
 renderProducts();
-} catch (error) {
+}catch(error){
 console.error(error);
-el("productGrid").innerHTML =
+el("productGrid").innerHTML=
 '<div class="empty">পণ্য লোড হয়নি। Firebase Firestore Rules পরীক্ষা করুন।</div>';
 }
 }
 
-el("year").textContent = new Date().getFullYear();
-
+el("year").textContent=new Date().getFullYear();
 renderCart();
 updateTotals();
 loadProducts();
-
 </script>
 </body>
 </html>
